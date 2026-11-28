@@ -1,0 +1,2098 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" id="html-root">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0a1931">
+<title>EELU Vault Pro • Level 1 Term 1 — World-Class Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cairo:wght@400;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<style>
+:root {
+  --navy: #0a1931;
+  --navy-light: #162d54;
+  --gold: #c9a86a;
+  --gold2: #e8cf9a;
+  --bg: #f8f5ee;
+  --surface: #ffffff;
+  --surface-alt: #f2ede2;
+  --text: #0a1931;
+  --muted: #64748b;
+  --border: #e5dec9;
+  --shadow: 0 16px 40px rgba(10, 25, 49, 0.08);
+  --success: #16a34a;
+  --danger: #dc2626;
+}
+html[data-theme="dark"] {
+  --bg: #070d19;
+  --surface: #0f172a;
+  --surface-alt: #1e293b;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --border: #263349;
+  --shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'Inter', 'Cairo', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.25s, color 0.25s;
+  overflow-x: hidden;
+}
+html[dir="rtl"] body { font-family: 'Cairo', 'Inter', sans-serif; }
+h1, h2.serif { font-family: 'Playfair Display', 'Cairo', serif; }
+.container { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+
+/* Header & Navigation */
+header {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(10, 25, 49, 0.97);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(201, 168, 106, 0.3);
+}
+.nav { display: flex; align-items: center; justify-content: space-between; min-height: 70px; gap: 10px; flex-wrap: wrap; padding: 8px 0; }
+.logo { display: flex; align-items: center; gap: 10px; color: #fff; font-weight: 800; font-size: 20px; text-decoration: none; }
+.logo-icon {
+  width: 40px; height: 40px; border-radius: 12px;
+  background: linear-gradient(135deg, var(--gold2), #8a6d2e);
+  display: grid; place-items: center; color: #0a1931;
+}
+.logo em { color: var(--gold); font-style: normal; }
+.nav-links { display: flex; gap: 18px; list-style: none; }
+.nav-links a { color: #d8dee9; text-decoration: none; font-size: 14px; font-weight: 600; transition: 0.2s; }
+.nav-links a:hover { color: var(--gold2); }
+.nav-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+/* Header Tools: Pomodoro, Streak, Cloud & Dark Mode */
+.pomo-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(255, 255, 255, 0.09); border: 1px solid rgba(201, 168, 106, 0.45);
+  color: #fff; padding: 6px 12px; border-radius: 30px; font-size: 12.5px; font-weight: 700;
+}
+.pomo-pill button {
+  background: var(--gold); color: var(--navy); border: none; border-radius: 50%;
+  width: 22px; height: 22px; cursor: pointer; display: grid; place-items: center; font-size: 10px;
+}
+.icon-pill {
+  background: rgba(255, 255, 255, 0.1); color: #fff;
+  border: 1px solid rgba(201, 168, 106, 0.4);
+  padding: 7px 12px; border-radius: 30px; cursor: pointer; font-weight: 700; font-size: 12.5px;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.streak-pill { background: rgba(234, 88, 12, 0.2); border-color: #fb923c; color: #fed7aa; cursor: default; }
+
+.cloud-pill {
+  background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(56, 189, 248, 0.5);
+  color: #7dd3fc; padding: 6px 11px; border-radius: 30px; font-size: 12px; font-weight: 700;
+  cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+}
+.cloud-pill.live {
+  background: rgba(16, 185, 129, 0.18); border-color: #10b981; color: #6ee7b7;
+}
+
+/* Buttons */
+.btn {
+  border: none; cursor: pointer; font-weight: 700; border-radius: 12px;
+  padding: 10px 16px; font-size: 13.5px; text-decoration: none;
+  display: inline-flex; align-items: center; gap: 7px; justify-content: center; transition: 0.2s;
+}
+.btn:hover { transform: translateY(-1px); opacity: 0.94; }
+.btn-sm { padding: 7px 12px; font-size: 12.5px; border-radius: 9px; }
+.btn-gold { background: linear-gradient(135deg, var(--gold2), var(--gold)); color: #0a1931; }
+.btn-dark { background: var(--navy); color: #fff; border: 1px solid rgba(201, 168, 106, 0.3); }
+.btn-outline { background: transparent; border: 1.5px solid rgba(255, 255, 255, 0.35); color: #fff; }
+.btn-soft { background: var(--surface-alt); color: var(--text); border: 1px solid var(--border); }
+
+.user-chip {
+  display: none; align-items: center; gap: 8px; cursor: pointer;
+  background: rgba(201, 168, 106, 0.2); border: 1px solid var(--gold);
+  color: #fff; padding: 4px 12px 4px 4px; border-radius: 30px; font-size: 13px;
+}
+.avatar {
+  width: 28px; height: 28px; border-radius: 50%; background: var(--gold);
+  display: grid; place-items: center; color: #0a1931; font-weight: 800;
+}
+
+/* Hero & Countdown Banner */
+.hero {
+  background: radial-gradient(900px 420px at 80% -10%, rgba(201, 168, 106, 0.35), transparent),
+              linear-gradient(180deg, #0a1931, #18315f);
+  color: #fff; padding: 44px 0 48px;
+}
+.countdown-bar {
+  background: rgba(201, 168, 106, 0.16); border: 1px solid rgba(201, 168, 106, 0.45);
+  border-radius: 14px; padding: 10px 16px; margin-bottom: 24px;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  font-size: 13.5px;
+}
+.countdown-digits { display: flex; gap: 8px; align-items: center; font-weight: 800; color: var(--gold2); }
+.cd-box { background: rgba(10, 25, 49, 0.75); padding: 4px 10px; border-radius: 8px; border: 1px solid rgba(201, 168, 106, 0.3); }
+
+.hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 28px; align-items: center; }
+.badge {
+  display: inline-flex; gap: 8px; align-items: center;
+  background: rgba(201, 168, 106, 0.15); border: 1px solid rgba(201, 168, 106, 0.5);
+  color: var(--gold2); padding: 7px 14px; border-radius: 30px; font-size: 12.5px; font-weight: 700;
+}
+.hero h1 { font-size: 42px; line-height: 1.15; margin: 14px 0 10px; }
+.hero h1 span { color: var(--gold2); }
+.hero p { color: #cbd5e1; font-size: 15px; line-height: 1.7; }
+.search-bar {
+  margin-top: 18px; background: var(--surface); border-radius: 14px;
+  padding: 6px; display: flex; gap: 7px; max-width: 540px; border: 1px solid var(--border);
+}
+.search-bar input {
+  flex: 1; border: none; outline: none; padding: 10px 12px; font-family: inherit;
+  background: transparent; color: var(--text); font-size: 14px;
+}
+.hero-card {
+  background: var(--surface); border-radius: 20px; padding: 20px; color: var(--text);
+  box-shadow: var(--shadow); border: 1px solid var(--border);
+}
+.drive-box {
+  background: linear-gradient(135deg, #0f9d58, #0b6e3e); color: #fff; border-radius: 12px;
+  padding: 13px; margin-top: 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
+}
+
+/* Sections */
+section { padding: 48px 0; }
+.sec-head { text-align: center; max-width: 720px; margin: 0 auto 28px; }
+.sec-head small { color: var(--gold); letter-spacing: 2.5px; font-weight: 800; font-size: 12px; text-transform: uppercase; }
+.sec-head h2 { font-size: 32px; margin: 6px 0; }
+.sec-head p { color: var(--muted); font-size: 14.5px; }
+
+/* Courses Grid */
+.courses { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.course {
+  background: var(--surface); border-radius: 18px; overflow: hidden;
+  box-shadow: var(--shadow); border: 1px solid var(--border);
+  transition: transform 0.2s; display: flex; flex-direction: column;
+}
+.course:hover { transform: translateY(-5px); }
+.cover {
+  height: 135px; display: flex; align-items: flex-end; padding: 14px;
+  color: #fff; font-weight: 800; font-size: 18px; position: relative;
+}
+.cover::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent, rgba(10, 25, 49, 0.9)); }
+.cover span { position: relative; z-index: 1; }
+.code {
+  position: absolute; top: 10px; inset-inline-start: 10px; z-index: 2;
+  background: var(--gold); color: #0a1931; font-size: 11px; font-weight: 800;
+  padding: 4px 10px; border-radius: 20px;
+}
+.cbody { padding: 16px; flex: 1; display: flex; flex-direction: column; }
+.cbody p { font-size: 13.5px; color: var(--muted); margin: 8px 0 12px; flex: 1; line-height: 1.6; }
+.cfoot { display: flex; gap: 6px; border-top: 1px dashed var(--border); padding-top: 12px; flex-wrap: wrap; }
+.progress { height: 8px; background: var(--surface-alt); border-radius: 10px; margin-top: 6px; overflow: hidden; }
+.progress i { display: block; height: 100%; background: linear-gradient(90deg, var(--gold), #9a7428); transition: width 0.35s; }
+
+/* Chapters & Sticky Notes */
+.chap {
+  border: 1px solid var(--border); background: var(--surface); border-radius: 12px;
+  padding: 12px; margin-bottom: 10px; font-size: 13.5px;
+}
+.chap-top { display: flex; gap: 10px; align-items: center; }
+.chap input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--navy); cursor: pointer; }
+.note-box { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); display: none; }
+.note-box.open { display: block; }
+.note-box textarea {
+  width: 100%; min-height: 68px; border-radius: 10px; border: 1px solid var(--border);
+  background: var(--surface-alt); color: var(--text); padding: 9px; font-family: inherit; font-size: 13px;
+}
+
+/* 3D Flashcards */
+.fc-wrap { perspective: 1000px; margin: 14px 0; }
+.fc-card {
+  width: 100%; min-height: 210px; position: relative; transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1); cursor: pointer;
+}
+.fc-card.flipped { transform: rotateY(180deg); }
+.fc-face {
+  position: absolute; inset: 0; backface-visibility: hidden; border-radius: 16px;
+  padding: 24px; display: flex; flex-direction: column; justify-content: center; align-items: center;
+  text-align: center; border: 1.5px solid var(--gold); box-shadow: var(--shadow);
+}
+.fc-front { background: linear-gradient(135deg, var(--navy), #1e3c73); color: #fff; }
+.fc-back { background: var(--surface-alt); color: var(--text); transform: rotateY(180deg); }
+.fc-controls { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+
+/* Quiz & Exam Mode */
+.q { border: 1px solid var(--border); background: var(--surface); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+.q strong { font-size: 14.5px; display: block; margin-bottom: 10px; }
+.q label {
+  display: block; font-size: 13.5px; background: var(--surface-alt); border: 1px solid transparent;
+  border-radius: 9px; padding: 9px 12px; margin-bottom: 6px; cursor: pointer; transition: 0.15s;
+}
+.q label:hover { border-color: var(--gold); }
+.q label.correct { background: rgba(22, 163, 74, 0.18); border-color: #16a34a; font-weight: 700; }
+.q label.wrong { background: rgba(220, 38, 38, 0.18); border-color: #dc2626; }
+.q-exp {
+  font-size: 12.5px; margin-top: 8px; padding: 9px 12px; border-radius: 8px;
+  background: rgba(30, 60, 115, 0.12); border-inline-start: 3px solid var(--gold);
+}
+
+/* Tabs */
+.tabs-bar { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
+.tabs-bar button {
+  flex: 1; min-width: 90px; border: 1.5px solid var(--border); padding: 9px; border-radius: 10px;
+  background: var(--surface-alt); color: var(--text); cursor: pointer; font-weight: 700; font-size: 13px;
+}
+.tabs-bar button.active { background: var(--navy); color: var(--gold2); border-color: var(--navy); }
+
+/* Dashboard, Gamification & GPA */
+.dash-section { background: var(--surface); border-top: 3px solid var(--gold); border-bottom: 1px solid var(--border); }
+.dash-grid { display: grid; grid-template-columns: 280px 1fr; gap: 20px; }
+.dash-side { background: var(--navy); color: #fff; border-radius: 18px; padding: 22px; }
+.dash-main { background: var(--bg); border-radius: 18px; padding: 20px; border: 1px solid var(--border); }
+.stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px; }
+.stat-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  padding: 12px; text-align: center;
+}
+.stat-card h4 { font-size: 20px; color: var(--gold); }
+.stat-card small { font-size: 11.5px; color: var(--muted); font-weight: 700; }
+.badges-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 16px; }
+.badge-item {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 30px;
+  font-size: 12px; font-weight: 700; border: 1px solid var(--border); background: var(--surface); opacity: 0.45;
+}
+.badge-item.unlocked { opacity: 1; border-color: var(--gold); background: rgba(201, 168, 106, 0.16); }
+.enroll-card {
+  background: var(--surface); border-radius: 12px; padding: 13px; margin-bottom: 10px;
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; border: 1px solid var(--border);
+}
+
+/* Community Hub & Admin Moderation */
+.comm-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 14px; }
+.comm-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+  padding: 15px; display: flex; flex-direction: column; justify-content: space-between;
+}
+.upvote-btn {
+  background: var(--surface-alt); border: 1px solid var(--border); color: var(--text);
+  border-radius: 10px; padding: 6px 12px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+}
+.upvote-btn.voted { background: rgba(201, 168, 106, 0.25); border-color: var(--gold); color: var(--gold); }
+.star-rating { display: inline-flex; gap: 3px; color: #f59e0b; font-size: 14px; cursor: pointer; }
+.pending-tag {
+  background: rgba(245, 158, 11, 0.2); color: #f59e0b; border: 1px solid #f59e0b;
+  padding: 2px 8px; border-radius: 20px; font-size: 11px; font-weight: 700;
+}
+.admin-panel {
+  background: var(--surface); border: 2px dashed var(--gold); border-radius: 16px;
+  padding: 16px; margin-bottom: 18px;
+}
+
+/* Leaderboard Table */
+.lb-row {
+  display: flex; align-items: center; justify-content: space-between; padding: 10px 14px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 11px; margin-bottom: 8px;
+}
+.lb-row.me { border: 2px solid var(--gold); background: rgba(201, 168, 106, 0.12); }
+
+/* Modals */
+.modal-back {
+  position: fixed; inset: 0; background: rgba(6, 15, 34, 0.75);
+  display: none; place-items: center; z-index: 200; padding: 14px;
+}
+.modal-back.show { display: grid; }
+.modal {
+  background: var(--surface); color: var(--text); border-radius: 18px;
+  max-width: 720px; width: 100%; max-height: 92vh; overflow: auto; border: 1px solid var(--border);
+}
+.modal-head {
+  padding: 18px 20px; background: linear-gradient(135deg, var(--navy), #1e3c73);
+  color: #fff; border-radius: 18px 18px 0 0; position: relative; padding-inline-end: 48px;
+}
+.modal-close {
+  position: absolute; top: 15px; inset-inline-end: 15px; width: 34px; height: 34px;
+  border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.12); color: #fff; font-size: 18px; cursor: pointer; display: grid; place-items: center;
+}
+.modal-body { padding: 20px; }
+.inp {
+  width: 100%; padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 10px;
+  margin-bottom: 10px; font-family: inherit; background: var(--surface-alt); color: var(--text);
+}
+.tabs { display: flex; background: rgba(255, 255, 255, 0.15); border-radius: 10px; padding: 4px; margin-top: 10px; }
+.tabs button { flex: 1; border: none; background: transparent; color: #fff; padding: 8px; border-radius: 8px; cursor: pointer; font-weight: 700; }
+.tabs button.active { background: var(--gold); color: #0a1931; }
+
+#toast {
+  position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(100px);
+  background: var(--navy); color: #fff; padding: 11px 22px; border-radius: 30px; z-index: 300;
+  transition: 0.3s; border: 1px solid var(--gold); font-weight: 700; font-size: 13.5px;
+}
+#toast.show { transform: translateX(-50%) translateY(0); }
+
+footer { background: #060f22; color: #aeb9cc; padding: 36px 0 18px; margin-top: 20px; }
+.foot-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 20px; }
+.foot-grid h4 { color: #fff; margin-bottom: 8px; }
+.foot-grid a { color: #aeb9cc; text-decoration: none; display: block; margin-bottom: 7px; font-size: 13.5px; }
+
+@media (max-width: 960px) {
+  .hero-grid, .courses, .dash-grid, .foot-grid { grid-template-columns: 1fr 1fr; }
+  .stats-row { grid-template-columns: repeat(2, 1fr); }
+  .hero h1 { font-size: 32px; }
+  .nav-links { display: none; }
+}
+@media (max-width: 640px) {
+  .hero-grid, .courses, .dash-grid, .comm-grid, .foot-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="#" class="logo">
+      <div class="logo-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+      <span>EELU <em>Vault</em></span>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="#courses" data-en="Subjects" data-ar="المواد">Subjects</a></li>
+      <li><a href="#dashboard-sec" data-en="Dashboard & GPA" data-ar="لوحة التحكم والمعدل">Dashboard & GPA</a></li>
+      <li><a href="#community" data-en="Community Notes" data-ar="ملخصات الدفعة">Community Notes</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <!-- Pomodoro Focus Timer -->
+      <div class="pomo-pill" title="Pomodoro Study Timer">
+        <i class="fa-solid fa-clock" style="color:var(--gold2)"></i>
+        <span id="pomo-display">25:00</span>
+        <button id="pomo-toggle" onclick="togglePomo()" aria-label="Start/Pause Timer"><i class="fa-solid fa-play"></i></button>
+        <button onclick="resetPomo()" style="background:rgba(255,255,255,.2);color:#fff" aria-label="Reset Timer"><i class="fa-solid fa-rotate-right"></i></button>
+      </div>
+
+      <!-- Daily Streak -->
+      <div class="icon-pill streak-pill" title="Daily Study Streak">
+        🔥 <span id="streak-count">1</span><span data-en="d" data-ar="ي">d</span>
+      </div>
+
+      <!-- Cloud Sync Status Pill -->
+      <button class="cloud-pill" id="cloud-status-pill" onclick="openCloudSetup()" title="Firebase Cloud Sync Settings">
+        <i class="fa-solid fa-cloud"></i> <span id="cloud-status-txt">Local Mode</span>
+      </button>
+
+      <!-- Dark Mode Toggle -->
+      <button class="icon-pill" onclick="toggleTheme()" id="theme-btn" aria-label="Toggle Theme">
+        <i class="fa-solid fa-moon"></i>
+      </button>
+
+      <!-- Language Toggle -->
+      <button class="icon-pill" onclick="toggleLang()">
+        <i class="fa-solid fa-globe"></i> <span id="lang-label">العربية</span>
+      </button>
+
+      <!-- PWA Install Button -->
+      <button class="icon-pill" id="pwa-install-btn" style="display:none" onclick="installPWA()">
+        <i class="fa-solid fa-mobile-screen"></i> <span data-en="App" data-ar="تطبيق">App</span>
+      </button>
+
+      <div class="user-chip" id="user-chip" onclick="scrollToDash()">
+        <div class="avatar" id="user-avatar">S</div>
+        <span id="user-name"></span>
+      </div>
+      <button class="btn btn-outline btn-sm" id="login-btn" onclick="openAuth()">
+        <i class="fa-brands fa-google" style="color:#fcd34d"></i> <span data-en="Sign In" data-ar="دخول">Sign In</span>
+      </button>
+      <button class="btn btn-gold btn-sm" onclick="openUpload()" data-en="+ Upload" data-ar="+ رفع">+ Upload</button>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="container">
+    <!-- Exam Countdown Banner -->
+    <div class="countdown-bar">
+      <div>
+        <i class="fa-solid fa-hourglass-half" style="color:var(--gold2);margin-inline-end:6px"></i>
+        <strong data-en="Finals Exam Countdown:" data-ar="العد التنازلي لامتحانات الفاينال:">Finals Exam Countdown:</strong>
+        <span style="opacity:.85;margin-inline-start:6px" id="exam-date-label"></span>
+      </div>
+      <div class="countdown-digits" id="countdown-digits">
+        <span class="cd-box"><span id="cd-days">00</span>d</span>
+        <span class="cd-box"><span id="cd-hours">00</span>h</span>
+        <span class="cd-box"><span id="cd-mins">00</span>m</span>
+        <input type="date" id="exam-date-picker" onchange="updateExamDate(this.value)" style="background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:6px;padding:2px 6px;font-size:11px" title="Set your exam date">
+      </div>
+    </div>
+
+    <div class="hero-grid">
+      <div>
+        <div class="badge"><i class="fa-solid fa-sparkles"></i> <span data-en="EELU • Computers & IT • Level 1 Term 1 Pro" data-ar="الجامعة المصرية الأهلية • حاسبات ومعلومات • م1 ت1 برو">EELU • Computers & IT • Level 1 Term 1 Pro</span></div>
+        <h1 data-en="Master Your 5 Subjects with <span>Smart Tools</span>" data-ar="أتقن موادك الخمسة بأقوى <span>الأدوات الذكية</span>">Master Your 5 Subjects with <span>Smart Tools</span></h1>
+        <p data-en="3D Flashcards, Timed Exam Simulator with KaTeX math rendering, Chapter Sticky Notes, XP Leaderboard, and EELU GPA Calculator." data-ar="بطاقات استذكار ثلاثية الأبعاد، محاكي امتحانات بتايمر ومعادلات رياضية، ملاحظات لكل فصل، لوحة شرف، وحاسبة المعدل التراكمي.">3D Flashcards, Timed Exam Simulator with KaTeX math rendering, Chapter Sticky Notes, XP Leaderboard, and EELU GPA Calculator.</p>
+        <div class="search-bar">
+          <input id="search" placeholder="Search subjects, chapters, codes... / ابحث..." oninput="renderCourses()">
+          <button class="btn btn-dark" onclick="renderCourses()"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <h3>🎓 <span data-en="Term Overview" data-ar="نظرة سريعة على الترم">Term Overview</span></h3>
+          <span style="font-size:12px;color:var(--gold);font-weight:800" id="hero-xp-badge">0 XP</span>
+        </div>
+        <div id="hero-subjects" style="display:grid;gap:8px;margin-top:10px;font-size:13.5px"></div>
+        <div class="drive-box">
+          <div style="display:flex;align-items:center;gap:10px">
+            <i class="fa-brands fa-google-drive" style="font-size:26px"></i>
+            <div>
+              <strong data-en="Central Drive Vault" data-ar="مكتبة Drive المركزية">Central Drive Vault</strong>
+              <div style="font-size:12px;opacity:.9" data-en="All lectures, labs & past exams" data-ar="كل المحاضرات والسكاشن والامتحانات">All lectures, labs & past exams</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:6px">
+            <button class="btn btn-sm" style="background:#fff;color:#0b6e3e" onclick="openDrivePreview()" data-en="Preview" data-ar="معاينة">Preview</button>
+            <a class="btn btn-sm" style="background:rgba(0,0,0,.25);color:#fff" href="https://drive.google.com/drive/folders/1uZMwXCdLjQ8bknOM9Y_-f6EW4bZDdYQ2?usp=drive_link" target="_blank"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Subjects Section -->
+<section id="courses">
+  <div class="container">
+    <div class="sec-head">
+      <small>EELU • LEVEL 1 TERM 1</small>
+      <h2 class="serif" data-en="Interactive Subjects Hub" data-ar="مركز المواد التفاعلي">Interactive Subjects Hub</h2>
+      <p data-en="Open any subject for Chapters + Sticky Notes, 3D Flashcards, and Timed Exam Simulator." data-ar="افتح أي مادة للوصول للفصول وملاحظاتك، البطاقات الذكية، ومحاكي الامتحانات الموقوت.">Open any subject for Chapters + Sticky Notes, 3D Flashcards, and Timed Exam Simulator.</p>
+    </div>
+    <div class="courses" id="courses-grid"></div>
+  </div>
+</section>
+
+<!-- Student Dashboard, Gamification, Leaderboard & GPA Calculator -->
+<section id="dashboard-sec" class="dash-section">
+  <div class="container">
+    <div class="sec-head">
+      <small data-en="GAMIFICATION & ANALYTICS" data-ar="التقدم والمنافسة">GAMIFICATION & ANALYTICS</small>
+      <h2 class="serif" data-en="🏆 Student Dashboard, Leaderboard & GPA" data-ar="🏆 لوحة الطالب، لوحة الشرف، وحاسبة المعدل">🏆 Student Dashboard, Leaderboard & GPA</h2>
+    </div>
+
+    <div class="dash-grid">
+      <div class="dash-side">
+        <div style="display:flex;align-items:center;gap:12px">
+          <div class="avatar" id="dash-avatar" style="width:52px;height:52px;font-size:20px">S</div>
+          <div>
+            <h3 id="dash-name" style="color:var(--gold2)">Guest Student</h3>
+            <p id="dash-email" style="font-size:12px;opacity:.75">Local Mode • Sign in to sync</p>
+          </div>
+        </div>
+
+        <div style="margin-top:16px;background:rgba(255,255,255,.08);padding:12px;border-radius:12px">
+          <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px">
+            <span id="rank-title" style="color:var(--gold2);font-weight:800">Level 1 • Freshman</span>
+            <span id="xp-next-label">0 / 200 XP</span>
+          </div>
+          <div class="progress" style="background:rgba(255,255,255,.15)"><i id="xp-bar" style="width:0%"></i></div>
+        </div>
+
+        <div style="margin-top:16px;display:grid;gap:8px">
+          <button class="btn btn-gold" onclick="openUpload()" data-en="+ Upload Summary" data-ar="+ رفع ملخص">+ Upload Summary</button>
+          <button class="btn btn-outline" onclick="openDrivePreview()" data-en="👁️ Embedded Drive" data-ar="👁️ معاينة درايف">👁️ Embedded Drive</button>
+          <button class="btn btn-outline" onclick="openCloudSetup()" data-en="☁️ Firebase Cloud Setup" data-ar="☁️ إعداد السحابة">☁️ Firebase Cloud Setup</button>
+          <button class="btn btn-outline" id="dash-auth-btn" onclick="openAuth()" data-en="Sign in with Google" data-ar="دخول بحساب جوجل">Sign in with Google</button>
+        </div>
+      </div>
+
+      <div class="dash-main">
+        <!-- Key Stats -->
+        <div class="stats-row">
+          <div class="stat-card"><h4 id="stat-xp">0</h4><small data-en="Total XP" data-ar="مجموع النقاط">Total XP</small></div>
+          <div class="stat-card"><h4 id="stat-chaps">0/25</h4><small data-en="Chapters Done" data-ar="الفصول المكتملة">Chapters Done</small></div>
+          <div class="stat-card"><h4 id="stat-focus">0m</h4><small data-en="Focus Time" data-ar="وقت التركيز">Focus Time</small></div>
+          <div class="stat-card"><h4 id="stat-rank">#5</h4><small data-en="Cohort Rank" data-ar="ترتيبك بالدفعة">Cohort Rank</small></div>
+        </div>
+
+        <!-- Achievements / Badges -->
+        <h4 style="font-size:13.5px" data-en="🎖️ Unlocked Badges" data-ar="🎖️ الأوسمة المكتسبة">🎖️ Unlocked Badges</h4>
+        <div class="badges-row" id="badges-container"></div>
+
+        <!-- Dashboard Sub-Tabs -->
+        <div class="tabs-bar">
+          <button class="active" id="dtab-0" onclick="switchDashTab(0)" data-en="📚 My Progress" data-ar="📚 تقدمي الدراسي">📚 My Progress</button>
+          <button id="dtab-1" onclick="switchDashTab(1)" data-en="🏆 Cohort Leaderboard" data-ar="🏆 لوحة الشرف">🏆 Cohort Leaderboard</button>
+          <button id="dtab-2" onclick="switchDashTab(2)" data-en="🧮 EELU GPA Calculator" data-ar="🧮 حاسبة المعدل GPA">🧮 EELU GPA Calculator</button>
+        </div>
+
+        <div id="dash-tab-0">
+          <div id="enroll-list"></div>
+        </div>
+
+        <div id="dash-tab-1" style="display:none">
+          <div id="leaderboard-list"></div>
+        </div>
+
+        <div id="dash-tab-2" style="display:none">
+          <p style="font-size:13px;color:var(--muted);margin-bottom:10px" data-en="Estimate your Term 1 GPA on the EELU 4.00 scale:" data-ar="احسب معدلك الفصلي المتوقع على مقياس الجامعة المصرية الأهلية (4.00):">Estimate your Term 1 GPA on the EELU 4.00 scale:</p>
+          <div id="gpa-rows"></div>
+          <div style="background:var(--navy);color:#fff;padding:14px;border-radius:12px;margin-top:12px;display:flex;justify-content:space-between;align-items:center">
+            <strong data-en="Expected Term GPA:" data-ar="المعدل الفصلي المتوقع:">Expected Term GPA:</strong>
+            <span style="font-size:24px;font-weight:800;color:var(--gold2)" id="gpa-result">4.00 / 4.00</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Community Notes & Summaries Hub -->
+<section id="community">
+  <div class="container">
+    <div class="sec-head">
+      <small data-en="PEER-TO-PEER VAULT" data-ar="مكتبة الطلاب التشاركية">PEER-TO-PEER VAULT</small>
+      <h2 class="serif" data-en="🤝 Community Summaries & Upvotes" data-ar="🤝 ملخصات الدفعة والتقييم">🤝 Community Summaries & Upvotes</h2>
+      <p data-en="Top-rated student summaries, cheat sheets, and solved sheets. Upvote the best ones!" data-ar="أفضل ملخصات الطلاب وجداول القوانين والحلول. صوّت لأفضل ملخص ليظهر في المقدمة!">Top-rated student summaries, cheat sheets, and solved sheets. Upvote the best ones!</p>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+      <div style="display:flex;gap:6px;flex-wrap:wrap" id="comm-filters"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-soft btn-sm" id="admin-toggle-btn" onclick="toggleAdminPanel()">
+          <i class="fa-solid fa-shield-halved" style="color:var(--gold)"></i> <span data-en="Admin Review" data-ar="مراجعة المشرف">Admin Review</span> (<span id="pending-badge-count">0</span>)
+        </button>
+        <button class="btn btn-gold btn-sm" onclick="openUpload()"><i class="fa-solid fa-cloud-arrow-up"></i> <span data-en="Share Your Summary (+50 XP)" data-ar="شارك ملخصك (+50 نقطة)">Share Your Summary (+50 XP)</span></button>
+      </div>
+    </div>
+
+    <!-- Admin Moderation Queue -->
+    <div class="admin-panel" id="admin-moderation-box" style="display:none;margin-top:14px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px">
+        <h4 style="color:var(--gold)">🛡️ <span data-en="Admin Approval Queue — Pending Student Uploads" data-ar="لوحة مراجعة المشرف — الملخصات بانتظار الموافقة">Admin Approval Queue — Pending Student Uploads</span></h4>
+        <span style="font-size:12px;color:var(--muted)" data-en="Approved items appear publicly ranked by Upvotes & Stars" data-ar="الملخصات المقبولة تظهر للجميع مرتبة بالتصويت والنجوم">Approved items appear publicly ranked by Upvotes & Stars</span>
+      </div>
+      <div id="admin-pending-list"></div>
+    </div>
+
+    <div class="comm-grid" id="comm-grid"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="container foot-grid">
+    <div>
+      <div class="logo"><div class="logo-icon"><i class="fa-solid fa-graduation-cap"></i></div><span style="color:#fff">EELU <em>Vault</em></span></div>
+      <p style="font-size:13px;margin-top:8px">Level 1 Term 1 • CS101 • EC101 • MA001 • MA101 • CS102</p>
+    </div>
+    <div><h4 data-en="Study Tools" data-ar="أدوات المذاكرة">Study Tools</h4><a href="#courses" data-en="Subjects & Flashcards" data-ar="المواد والبطاقات الذكية">Subjects & Flashcards</a><a href="#dashboard-sec" data-en="GPA Calculator" data-ar="حاسبة المعدل">GPA Calculator</a></div>
+    <div><h4 data-en="Community" data-ar="المجتمع">Community</h4><a href="#community" data-en="Student Summaries" data-ar="ملخصات الطلاب">Student Summaries</a><a href="#dashboard-sec" data-en="Leaderboard" data-ar="لوحة الشرف">Leaderboard</a></div>
+    <div><h4 data-en="Drive Library" data-ar="المكتبة">Drive Library</h4><a href="#" onclick="openDrivePreview();return false" data-en="👁️ Open Embedded Viewer" data-ar="👁️ فتح العارض المدمج">👁️ Open Embedded Viewer</a><a href="https://drive.google.com/drive/folders/1uZMwXCdLjQ8bknOM9Y_-f6EW4bZDdYQ2?usp=drive_link" target="_blank">📂 Google Drive</a></div>
+  </div>
+  <div style="text-align:center;border-top:1px solid rgba(255,255,255,.1);margin:18px 12px 0;padding-top:12px;font-size:12.5px">© 2026 EELU Vault Pro 🎓 Built for EELU Students</div>
+</footer>
+
+<!-- Course Interactive Modal (Chapters + Notes, 3D Flashcards, Exam Simulator, Files) -->
+<div class="modal-back" id="modal" onclick="if(event.target===this)closeModal('modal')">
+  <div class="modal">
+    <div class="modal-head">
+      <button class="modal-close" onclick="closeModal('modal')" aria-label="Close">×</button>
+      <h2 id="m-title"></h2>
+      <p id="m-sub" style="opacity:.85;font-size:13px;margin-top:3px"></p>
+    </div>
+    <div class="modal-body" id="m-body"></div>
+  </div>
+</div>
+
+<!-- Embedded Google Drive Viewer Modal -->
+<div class="modal-back" id="drive-modal" onclick="if(event.target===this)closeModal('drive-modal')">
+  <div class="modal" style="max-width:900px">
+    <div class="modal-head">
+      <button class="modal-close" onclick="closeModal('drive-modal')" aria-label="Close">×</button>
+      <h2 data-en="📂 EELU Drive Library — Embedded Viewer" data-ar="📂 مكتبة Drive — تصفح مباشر داخل المنصة">📂 EELU Drive Library — Embedded Viewer</h2>
+    </div>
+    <div class="modal-body">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px">
+        <span style="font-size:13px;color:var(--muted)" data-en="Browse lectures and PDFs without leaving your study session:" data-ar="تصفح المحاضرات والملفات دون مغادرة جلسة المذاكرة:">Browse lectures and PDFs without leaving your study session:</span>
+        <a href="https://drive.google.com/drive/folders/1uZMwXCdLjQ8bknOM9Y_-f6EW4bZDdYQ2?usp=drive_link" target="_blank" class="btn btn-gold btn-sm" data-en="Open in New Tab ↗" data-ar="فتح في نافذة مستقلة ↗">Open in New Tab ↗</a>
+      </div>
+      <iframe src="https://drive.google.com/embeddedfolderview?id=1uZMwXCdLjQ8bknOM9Y_-f6EW4bZDdYQ2#list" style="width:100%;height:440px;border:1px solid var(--border);border-radius:12px;background:#fff" title="EELU Google Drive Folder"></iframe>
+    </div>
+  </div>
+</div>
+
+<!-- Auth Modal -->
+<div class="modal-back" id="auth-modal" onclick="if(event.target===this)closeModal('auth-modal')">
+  <div class="modal" style="max-width:460px">
+    <div class="modal-head">
+      <button class="modal-close" onclick="closeModal('auth-modal')" aria-label="Close">×</button>
+      <h2 data-en="Welcome to EELU Vault 🎓" data-ar="أهلاً بك في EELU Vault 🎓">Welcome to EELU Vault 🎓</h2>
+      <p style="font-size:12.5px;opacity:.85;margin-top:4px" data-en="One-Click Google Sign-In syncs your progress across mobile & laptop." data-ar="تسجيل الدخول بحساب جوجل يزامن تقدمك تلقائياً بين الموبايل واللابتوب.">One-Click Google Sign-In syncs your progress across mobile & laptop.</p>
+    </div>
+    <div class="modal-body">
+      <button class="btn btn-gold" style="width:100%;padding:12px;font-size:15px;margin-bottom:12px" onclick="handleGoogleSignIn()">
+        <i class="fa-brands fa-google"></i> <span data-en="Continue with Google Account" data-ar="المتابعة باستخدام حساب Google">Continue with Google Account</span>
+      </button>
+
+      <div style="text-align:center;font-size:12px;color:var(--muted);margin:10px 0" data-en="— OR USE INSTANT LOCAL PROFILE —" data-ar="— أو استخدم حساب محلي سريع —">— OR USE INSTANT LOCAL PROFILE —</div>
+
+      <div class="tabs" style="background:var(--surface-alt);margin-bottom:12px">
+        <button id="tab-login" class="active" style="color:var(--text)" onclick="switchTab('login')" data-en="Login" data-ar="تسجيل الدخول">Login</button>
+        <button id="tab-signup" style="color:var(--text)" onclick="switchTab('signup')" data-en="Sign Up" data-ar="إنشاء حساب">Sign Up</button>
+      </div>
+      <div id="signup-form" style="display:none">
+        <label style="font-size:13px;font-weight:700" data-en="Full Name" data-ar="الاسم الكامل">Full Name</label>
+        <input class="inp" id="su-name" placeholder="e.g. Omar Khaled">
+        <label style="font-size:13px;font-weight:700" data-en="University Email" data-ar="البريد الجامعي">University Email</label>
+        <input class="inp" id="su-email" placeholder="student@eelu.edu.eg">
+        <label style="font-size:13px;font-weight:700" data-en="Password" data-ar="كلمة المرور">Password</label>
+        <input class="inp" id="su-pass" type="password" placeholder="••••••••">
+        <button class="btn btn-dark" style="width:100%" onclick="handleSignup()" data-en="Create Profile (+25 XP)" data-ar="إنشاء الحساب (+25 نقطة)">Create Profile (+25 XP)</button>
+      </div>
+      <div id="login-form">
+        <label style="font-size:13px;font-weight:700" data-en="Email" data-ar="البريد الإلكتروني">Email</label>
+        <input class="inp" id="li-email" placeholder="student@eelu.edu.eg">
+        <label style="font-size:13px;font-weight:700" data-en="Password" data-ar="كلمة المرور">Password</label>
+        <input class="inp" id="li-pass" type="password" placeholder="••••••••">
+        <button class="btn btn-dark" style="width:100%" onclick="handleLogin()" data-en="Login" data-ar="دخول">Login</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Firebase Cloud Configuration Modal -->
+<div class="modal-back" id="cloud-modal" onclick="if(event.target===this)closeModal('cloud-modal')">
+  <div class="modal" style="max-width:560px">
+    <div class="modal-head">
+      <button class="modal-close" onclick="closeModal('cloud-modal')" aria-label="Close">×</button>
+      <h2 data-en="☁️ Connect Live Firebase Backend" data-ar="☁️ ربط قاعدة بيانات Firebase السحابية">☁️ Connect Live Firebase Backend</h2>
+      <p style="font-size:12.5px;opacity:.85;margin-top:4px" data-en="Enable real Google Sign-In, cross-device progress sync & live community uploads." data-ar="تفعيل دخول Google الحقيقي ومزامنة التقدم بين الأجهزة ومشاركة الملخصات.">Enable real Google Sign-In, cross-device progress sync & live community uploads.</p>
+    </div>
+    <div class="modal-body">
+      <div style="background:var(--surface-alt);border:1px solid var(--border);border-radius:10px;padding:12px;font-size:12.5px;margin-bottom:12px;line-height:1.6">
+        <strong data-en="Quick 3-Step Setup (100% Free):" data-ar="خطوات التفعيل السريعة (مجاناً 100%):">Quick 3-Step Setup (100% Free):</strong><br>
+        1. Create a project at <strong>console.firebase.google.com</strong><br>
+        2. Enable <strong>Authentication → Google</strong> and <strong>Firestore Database</strong><br>
+        3. Paste your <code>firebaseConfig</code> JSON object below:
+      </div>
+      <textarea class="inp" id="fb-config-input" style="min-height:125px;font-family:monospace;font-size:12px" placeholder='{"apiKey":"AIza...","authDomain":"your-app.firebaseapp.com","projectId":"your-app","storageBucket":"your-app.appspot.com","messagingSenderId":"123...","appId":"1:123..."}'></textarea>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-gold" style="flex:1" onclick="saveFirebaseConfig()" data-en="Save & Connect Live Cloud" data-ar="حفظ والاتصال بالسحابة">Save & Connect Live Cloud</button>
+        <button class="btn btn-soft" onclick="clearFirebaseConfig()" data-en="Disconnect" data-ar="فصل الاتصال">Disconnect</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Upload Summary Modal -->
+<div class="modal-back" id="upload-modal" onclick="if(event.target===this)closeModal('upload-modal')">
+  <div class="modal" style="max-width:480px">
+    <div class="modal-head">
+      <button class="modal-close" onclick="closeModal('upload-modal')" aria-label="Close">×</button>
+      <h2 data-en="📤 Share Summary (+50 XP)" data-ar="📤 مشاركة ملخص (+50 نقطة)">📤 Share Summary (+50 XP)</h2>
+    </div>
+    <div class="modal-body">
+      <label style="font-size:13px;font-weight:700" data-en="Summary Title *" data-ar="عنوان الملخص *">Summary Title *</label>
+      <input class="inp" id="up-title" placeholder="e.g. Math 1 Derivatives Cheat Sheet">
+      <label style="font-size:13px;font-weight:700" data-en="Subject" data-ar="المادة">Subject</label>
+      <select class="inp" id="up-cat">
+        <option value="CS101">CS101 — Introduction to Computers</option>
+        <option value="EC101">EC101 — Electronics</option>
+        <option value="MA001">MA001 — Math 0</option>
+        <option value="MA101">MA101 — Math 1</option>
+        <option value="CS102">CS102 — Discrete Mathematics</option>
+      </select>
+      <label style="font-size:13px;font-weight:700" data-en="Short Description" data-ar="وصف مختصر">Short Description</label>
+      <input class="inp" id="up-desc" placeholder="Covers Chapters 1 to 3 with solved examples">
+      <label style="font-size:13px;font-weight:700" data-en="Google Drive / PDF Link" data-ar="رابط الملف">Google Drive / PDF Link</label>
+      <input class="inp" id="up-file" placeholder="https://drive.google.com/...">
+      <button class="btn btn-gold" style="width:100%" onclick="handleUpload()" data-en="Submit for Review (+50 XP)" data-ar="إرسال للمراجعة (+50 نقطة)">Submit for Review (+50 XP)</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, addDoc, updateDoc, deleteDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+const DRIVE = "https://drive.google.com/drive/folders/1uZMwXCdLjQ8bknOM9Y_-f6EW4bZDdYQ2?usp=drive_link";
+let LANG = localStorage.getItem('eelu_lang') || 'en';
+
+/* Firebase Live Cloud State */
+let fbApp = null, fbAuth = null, fbDb = null, fbUser = null, isCloudLive = false;
+let cloudCommunityDocs = null;
+let cloudLeaderboardDocs = null;
+
+const BUILTIN_FB_CONFIG = {
+  apiKey: "AIzaSyCyOWbNkVqQsoLn2L0puVGsWOVAdKDkXok",
+  authDomain: "eelu-vault-85061.firebaseapp.com",
+  projectId: "eelu-vault-85061",
+  storageBucket: "eelu-vault-85061.firebasestorage.app",
+  messagingSenderId: "660369277761",
+  appId: "1:660369277761:web:109d4bac8a9d4a60ad97c0",
+  measurementId: "G-Y785JR0CCP"
+};
+const DEFAULT_FB_CONFIG = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : BUILTIN_FB_CONFIG;
+const APP_NAMESPACE = typeof __app_id !== 'undefined' ? __app_id : 'eelu-vault-l1t1';
+
+function initFirebaseBackend() {
+  let cfg = null;
+  try {
+    const saved = localStorage.getItem('eelu_fb_config');
+    cfg = saved ? JSON.parse(saved) : DEFAULT_FB_CONFIG;
+  } catch (e) { cfg = DEFAULT_FB_CONFIG; }
+
+  const pill = document.getElementById('cloud-status-pill');
+  const pillTxt = document.getElementById('cloud-status-txt');
+
+  if (!cfg || !cfg.apiKey) {
+    isCloudLive = false;
+    if (pill) pill.classList.remove('live');
+    if (pillTxt) pillTxt.textContent = LANG === 'en' ? 'Local Mode' : 'وضع محلي';
+    return;
+  }
+
+  try {
+    fbApp = initializeApp(cfg);
+    fbAuth = getAuth(fbApp);
+    fbDb = getFirestore(fbApp);
+    isCloudLive = true;
+    if (pill) pill.classList.add('live');
+    if (pillTxt) pillTxt.textContent = LANG === 'en' ? 'Cloud Live' : 'سحابة متصلة';
+
+    onAuthStateChanged(fbAuth, async (user) => {
+      fbUser = user;
+      if (user) {
+        localStorage.setItem('eelu_session', JSON.stringify({
+          email: user.email,
+          name: user.displayName || user.email.split('@')[0],
+          photo: user.photoURL || '',
+          uid: user.uid,
+          provider: 'google'
+        }));
+        await pullUserCloudProgress(user.uid);
+      }
+      updateAuthUI();
+      renderCourses();
+      renderDashboard();
+    });
+
+    subscribeCloudCollections();
+  } catch (err) {
+    console.warn('Firebase init warning:', err);
+    isCloudLive = false;
+  }
+}
+
+/* Pull & Push User Progress across Mobile & Laptop */
+async function pullUserCloudProgress(uid) {
+  if (!isCloudLive || !fbDb || !uid) return;
+  try {
+    const userRef = doc(fbDb, 'artifacts', APP_NAMESPACE, 'users', uid, 'profile', 'progress');
+    const snap = await getDoc(userRef);
+    if (snap.exists()) {
+      const data = snap.data();
+      if (data.xp !== undefined && data.xp > getXP()) localStorage.setItem('eelu_xp', data.xp);
+      if (data.streak) localStorage.setItem('eelu_streak', data.streak);
+      if (data.focusMins) localStorage.setItem('eelu_focus_mins', data.focusMins);
+      if (data.chapters) {
+        Object.entries(data.chapters).forEach(([k, v]) => localStorage.setItem(k, v));
+      }
+      if (data.quizzes) {
+        Object.entries(data.quizzes).forEach(([k, v]) => {
+          const cur = parseInt(localStorage.getItem(k) || '0', 10);
+          if (v > cur) localStorage.setItem(k, v);
+        });
+      }
+      if (data.notes) {
+        Object.entries(data.notes).forEach(([k, v]) => localStorage.setItem(k, v));
+      }
+      if (data.enrolled) {
+        localStorage.setItem(ekey(), JSON.stringify(data.enrolled));
+      }
+    } else {
+      await pushUserCloudProgress();
+    }
+  } catch (e) { console.warn('Cloud pull skipped:', e); }
+}
+
+async function pushUserCloudProgress() {
+  if (!isCloudLive || !fbDb || !fbUser) return;
+  try {
+    const chapters = {}, quizzes = {}, notes = {};
+    BASE.forEach(c => {
+      quizzes['quiz_' + c.id] = bestScore(c.id);
+      c.chapters.forEach((_, i) => {
+        chapters['chap_' + c.id + '_' + i] = localStorage.getItem('chap_' + c.id + '_' + i) || '0';
+        const nVal = localStorage.getItem('note_' + c.id + '_' + i);
+        if (nVal) notes['note_' + c.id + '_' + i] = nVal;
+      });
+    });
+    const enrolled = JSON.parse(localStorage.getItem(ekey()) || '["intro","m1"]');
+    const payload = {
+      name: fbUser.displayName || fbUser.email.split('@')[0],
+      email: fbUser.email,
+      xp: getXP(),
+      streak: parseInt(localStorage.getItem('eelu_streak') || '1', 10),
+      focusMins: parseInt(localStorage.getItem('eelu_focus_mins') || '0', 10),
+      chapters,
+      quizzes,
+      notes,
+      enrolled,
+      updatedAt: Date.now()
+    };
+    await setDoc(doc(fbDb, 'artifacts', APP_NAMESPACE, 'users', fbUser.uid, 'profile', 'progress'), payload, { merge: true });
+    await setDoc(doc(fbDb, 'artifacts', APP_NAMESPACE, 'public', 'data', 'leaderboard', fbUser.uid), {
+      name: payload.name,
+      xp: payload.xp,
+      badge: payload.xp >= 300 ? '👑' : (payload.xp >= 150 ? '⚡' : '🎓'),
+      updatedAt: Date.now()
+    }, { merge: true });
+  } catch (e) { console.warn('Cloud push skipped:', e); }
+}
+
+/* Real-Time Subscriptions for Community Uploads & Leaderboard */
+function subscribeCloudCollections() {
+  if (!isCloudLive || !fbDb) return;
+  const notesCol = collection(fbDb, 'artifacts', APP_NAMESPACE, 'public', 'data', 'community_notes');
+  onSnapshot(notesCol, (snapshot) => {
+    cloudCommunityDocs = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+    renderCommunity();
+  }, (err) => console.warn('Notes snapshot error:', err));
+
+  const lbCol = collection(fbDb, 'artifacts', APP_NAMESPACE, 'public', 'data', 'leaderboard');
+  onSnapshot(lbCol, (snapshot) => {
+    cloudLeaderboardDocs = snapshot.docs.map(d => ({ uid: d.id, ...d.data() }));
+    renderDashboard();
+  }, (err) => console.warn('Leaderboard snapshot error:', err));
+}
+
+function openCloudSetup() {
+  const saved = localStorage.getItem('eelu_fb_config') || '';
+  document.getElementById('fb-config-input').value = saved;
+  document.getElementById('cloud-modal').classList.add('show');
+}
+
+function saveFirebaseConfig() {
+  let raw = document.getElementById('fb-config-input').value.trim();
+  try {
+    if (!raw.startsWith('{')) raw = '{' + raw + '}';
+    raw = raw.replace(/([{,]\s*)([a-zA-Z0-9_]+)\s*:/g, '$1"$2":');
+    const parsed = JSON.parse(raw);
+    if (!parsed.apiKey || !parsed.projectId) throw new Error('Invalid');
+    localStorage.setItem('eelu_fb_config', JSON.stringify(parsed));
+    closeModal('cloud-modal');
+    toast(LANG === 'en' ? '☁️ Firebase Connected! Live sync active.' : '☁️ تم ربط Firebase بنجاح!');
+    initFirebaseBackend();
+  } catch (e) {
+    toast(LANG === 'en' ? 'Please paste valid firebaseConfig' : 'يرجى لصق كود firebaseConfig صحيح');
+  }
+}
+
+function clearFirebaseConfig() {
+  localStorage.removeItem('eelu_fb_config');
+  closeModal('cloud-modal');
+  toast(LANG === 'en' ? 'Reset to built-in cloud config' : 'تمت العودة للإعداد الافتراضي');
+  initFirebaseBackend();
+}
+
+/* Localization Dictionary */
+const UI = {
+  en: {
+    chapters: '📖 Chapters', flashcards: '🃏 Flashcards', quiz: '📝 Exam / Quiz', files: '📂 Files',
+    lessons: 'LESSONS', chaps: 'CHAPTERS', quizQs: 'Qs', best: 'Best',
+    chapProg: 'Progress:', openDrive: 'Open Drive', noteBtn: 'My Note', noteSaved: 'Note saved ✓',
+    practiceMode: 'Practice Mode (Untimed)', examMode: 'Exam Simulator (Timed + Shuffled)',
+    submit: 'Submit Exam ✅', retry: 'New Attempt 🔄', drillMistakes: '🎯 Drill Mistakes Only',
+    yourScore: 'Score:', excellent: '🎉 Outstanding!', keepPrac: '💪 Review explanations & retry!',
+    newBest: '🏆 New Personal Best (+30 XP)!', correctAns: 'Answer:',
+    chapDone: 'Chapter completed (+15 XP) ✓', unchecked: 'Unchecked',
+    flipHint: 'Click card to flip', knewIt: '✅ Mastered (+5 XP)', reviewAgain: '🔁 Review Again',
+    cardFront: 'QUESTION / TERM', cardBack: 'ANSWER / FORMULA',
+    fillAll: 'Please fill all fields', existsLogin: 'Account exists, please login',
+    welcome: 'Welcome ', wrongCred: 'Wrong email or password', welcomeBack: 'Welcome back!',
+    loginFirst: 'Please sign in first', alreadyEnrolled: 'Already enrolled ✓', enrolledOk: 'Enrolled (+10 XP) 🎓',
+    addTitle: 'Please enter a title', published: 'Submitted for review (+50 XP) 🎉', open: 'Open'
+  },
+  ar: {
+    chapters: '📖 الفصول', flashcards: '🃏 البطاقات الذكية', quiz: '📝 امتحان / كويز', files: '📂 الملفات',
+    lessons: 'درس', chaps: 'فصول', quizQs: 'سؤال', best: 'الأفضل',
+    chapProg: 'الإنجاز:', openDrive: 'افتح Drive', noteBtn: 'ملاحظتي', noteSaved: 'تم حفظ الملاحظة ✓',
+    practiceMode: 'وضع التدريب الحر', examMode: 'محاكي الامتحان (موقوت + عشوائي)',
+    submit: 'تسليم الإجابات ✅', retry: 'محاولة جديدة 🔄', drillMistakes: '🎯 تدرب على أخطائك فقط',
+    yourScore: 'درجتك:', excellent: '🎉 ممتاز جداً!', keepPrac: '💪 راجع الشرح وحاول مجدداً!',
+    newBest: '🏆 رقم قياسي جديد (+30 نقطة)!', correctAns: 'الإجابة الصحيحة:',
+    chapDone: 'تم إنهاء الفصل (+15 نقطة) ✓', unchecked: 'تم إلغاء التحديد',
+    flipHint: 'اضغط على البطاقة لقلبها', knewIt: '✅ أتقنتها (+5 نقاط)', reviewAgain: '🔁 مراجعة لاحقاً',
+    cardFront: 'المصطلح / السؤال', cardBack: 'الإجابة / القانون',
+    fillAll: 'يرجى ملء جميع الحقول', existsLogin: 'الحساب موجود بالفعل، سجل الدخول',
+    welcome: 'أهلاً بك يا ', wrongCred: 'البريد أو كلمة المرور غير صحيحة', welcomeBack: 'أهلاً بعودتك!',
+    loginFirst: 'يرجى تسجيل الدخول أولاً', alreadyEnrolled: 'مسجل بالفعل ✓', enrolledOk: 'تم التسجيل (+10 نقاط) 🎓',
+    addTitle: 'يرجى كتابة العنوان', published: 'تم الإرسال للمراجعة (+50 نقطة) 🎉', open: 'فتح'
+  }
+};
+const t = k => UI[LANG][k] || UI.en[k] || k;
+
+/* Rich Curriculum Data with KaTeX Equations & Flashcards */
+const BASE = [
+  {
+    id: 'intro', code: 'CS101', credits: 3, en: 'Introduction to Computers', ar: 'مقدمة في الحاسبات',
+    desc_en: 'Computer architecture, CPU/Memory, OS, networks, cybersecurity & binary systems.',
+    desc_ar: 'معمارية الحاسب، المعالج والذاكرة، أنظمة التشغيل، الشبكات وأنظمة العد.',
+    lessons: 35, color: '#0a1931',
+    chapters: ['Computer Generations & Types', 'Hardware: CPU, Memory & I/O', 'Software & Operating Systems', 'Networks, Internet & Security', 'Number Systems: Binary, Octal & Hex'],
+    chapters_ar: ['أجيال الحاسبات وأنواعها', 'المكونات المادية: المعالج والذاكرة', 'البرمجيات وأنظمة التشغيل', 'الشبكات والإنترنت والأمن السيبراني', 'أنظمة العد: الثنائي والثماني والسادس عشر'],
+    flashcards: [
+      { f: 'CPU Control Unit (CU) vs ALU', b: 'CU fetches and decodes instructions; ALU performs arithmetic and logical operations.' },
+      { f: 'Convert Binary $(10110)_2$ to Decimal', b: '$16 + 0 + 4 + 2 + 0 = 22_{10}$' },
+      { f: 'RAM vs ROM', b: 'RAM is volatile read/write main memory; ROM is non-volatile firmware storage.' },
+      { f: '1 Kilobyte (KB) in Binary', b: '$2^{10} = 1024$ Bytes' }
+    ],
+    quiz: [
+      { q: 'Which component executes arithmetic and logic operations?', o: ['Control Unit', 'ALU', 'Registers', 'Cache'], a: 1, exp: 'The Arithmetic Logic Unit (ALU) handles all math and logic operations.' },
+      { q: 'Convert binary $(1101)_2$ to decimal:', o: ['11', '12', '13', '15'], a: 2, exp: '$8 + 4 + 0 + 1 = 13$.' },
+      { q: 'Which memory is volatile?', o: ['ROM', 'SSD', 'RAM', 'Flash Drive'], a: 2, exp: 'RAM loses its stored data when power is turned off.' },
+      { q: 'Hexadecimal base is:', o: ['2', '8', '10', '16'], a: 3, exp: 'Hexadecimal uses 16 symbols (0–9 and A–F).' },
+      { q: 'Which is an Operating System?', o: ['Python', 'Linux', 'Oracle', 'Chrome'], a: 1, exp: 'Linux is system software (OS) managing hardware resources.' }
+    ]
+  },
+  {
+    id: 'elec', code: 'EC101', credits: 3, en: 'Electronics', ar: 'الإلكترونيات',
+    desc_en: 'Circuit analysis, Ohm & Kirchhoff laws, semiconductor diodes, rectifiers & BJT transistors.',
+    desc_ar: 'تحليل الدوائر، قوانين أوم وكيرشوف، الدايود والمقومات والترانزستور.',
+    lessons: 30, color: '#5c2b00',
+    chapters: ['Current, Voltage & Resistance', 'Ohm’s Law & Electric Power', 'Kirchhoff Laws (KVL & KCL)', 'Diodes & Rectifier Circuits', 'BJT Transistors Basics'],
+    chapters_ar: ['التيار والجهد والمقاومة', 'قانون أوم والقدرة الكهربائية', 'قوانين كيرشوف للجهد والتيار', 'الدايود ودوائر التقويم', 'أساسيات الترانزستور'],
+    flashcards: [
+      { f: 'Ohm’s Law & Power Formulas', b: '$V = I \\cdot R$ and $P = V \\cdot I = I^2 R = \\frac{V^2}{R}$' },
+      { f: 'Kirchhoff’s Voltage Law (KVL)', b: 'The algebraic sum of all voltages around any closed loop is zero: $\\sum V = 0$' },
+      { f: 'Silicon Diode Forward Barrier Potential', b: 'Approximately $0.7\\text{ V}$ ($0.3\\text{ V}$ for Germanium).' },
+      { f: 'Equivalent Resistance in Parallel', b: '$\\frac{1}{R_{eq}} = \\frac{1}{R_1} + \\frac{1}{R_2} + \\dots + \\frac{1}{R_n}$' }
+    ],
+    quiz: [
+      { q: 'If $V = 12\\text{ V}$ and $R = 4\\,\\Omega$, what is the current $I$?', o: ['48 A', '3 A', '0.33 A', '8 A'], a: 1, exp: '$I = V / R = 12 / 4 = 3\\text{ A}$.' },
+      { q: 'KCL is based on conservation of:', o: ['Energy', 'Charge', 'Momentum', 'Mass'], a: 1, exp: 'Kirchhoff’s Current Law reflects conservation of electric charge at a node.' },
+      { q: 'Ideal Silicon diode threshold voltage is:', o: ['0.1 V', '0.3 V', '0.7 V', '1.4 V'], a: 2, exp: 'Silicon PN junctions require ~0.7V to conduct in forward bias.' },
+      { q: 'Two $10\\,\\Omega$ resistors in parallel equal:', o: ['20 Ω', '10 Ω', '5 Ω', '100 Ω'], a: 2, exp: '$R_{eq} = (10 \\times 10)/(10 + 10) = 5\\,\\Omega$.' },
+      { q: 'A BJT transistor has three terminals:', o: ['Anode, Cathode, Gate', 'Emitter, Base, Collector', 'Source, Drain, Gate', 'Input, Ground, Output'], a: 1, exp: 'Bipolar Junction Transistors consist of Emitter, Base, and Collector.' }
+    ]
+  },
+  {
+    id: 'm0', code: 'MA001', credits: 2, en: 'Math 0 — Pre-Calculus', ar: 'رياضة 0 — تأسيس',
+    desc_en: 'Algebraic equations, functions, domain/range, trigonometry & logarithms.',
+    desc_ar: 'المعادلات الجبرية، الدوال والمجال والمدى، حساب المثلثات واللوغاريتمات.',
+    lessons: 28, color: '#0f4c3a',
+    chapters: ['Algebra & Quadratic Equations', 'Functions, Domain & Range', 'Trigonometric Identities', 'Exponents & Radicals', 'Logarithmic Functions'],
+    chapters_ar: ['الجبر والمعادلات التربيعية', 'الدوال والمجال والمدى', 'المتطابقات المثلثية', 'الأسس والجذور', 'الدوال اللوغاريتمية'],
+    flashcards: [
+      { f: 'Pythagorean Trig Identity', b: '$\\sin^2(\\theta) + \\cos^2(\\theta) = 1$' },
+      { f: 'Logarithm Product & Quotient Rules', b: '$\\log_b(xy) = \\log_b x + \\log_b y$ and $\\log_b(x/y) = \\log_b x - \\log_b y$' },
+      { f: 'Quadratic Formula for $ax^2 + bx + c = 0$', b: '$x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$' },
+      { f: 'Domain of $f(x) = \\sqrt{x - 3}$', b: '$x - 3 \\ge 0 \\implies [3, \\infty)$' }
+    ],
+    quiz: [
+      { q: 'Evaluate $\\log_2(32)$:', o: ['4', '5', '6', '16'], a: 1, exp: 'Since $2^5 = 32$, $\\log_2(32) = 5$.' },
+      { q: 'What is $\\sin^2(x) + \\cos^2(x)$?', o: ['0', '1', '2', 'tan(x)'], a: 1, exp: 'Fundamental Pythagorean trigonometric identity equals 1.' },
+      { q: 'Find the domain of $f(x) = \\frac{1}{x - 5}$:', o: ['$\\mathbb{R}$', '$\\mathbb{R} \\setminus \\{5\\}$', '$(5, \\infty)$', '$\\mathbb{R} \\setminus \\{0\\}$'], a: 1, exp: 'Denominator cannot be zero, so $x \\neq 5$.' },
+      { q: 'Solve $3^{2x} = 81$:', o: ['1', '2', '3', '4'], a: 1, exp: '$81 = 3^4 \\implies 2x = 4 \\implies x = 2$.' },
+      { q: 'Slope of line perpendicular to $y = 2x + 1$:', o: ['2', '-2', '-1/2', '1/2'], a: 2, exp: 'Perpendicular slopes satisfy $m_1 \\cdot m_2 = -1 \\implies m_2 = -1/2$.' }
+    ]
+  },
+  {
+    id: 'm1', code: 'MA101', credits: 3, en: 'Math 1 — Calculus I', ar: 'رياضة 1 — تفاضل',
+    desc_en: 'Limits, continuity, differentiation rules, chain rule, optimization & basic integrals.',
+    desc_ar: 'النهايات والاتصال، قواعد الاشتقاق، قاعدة السلسلة، القيم العظمى والصغرى والتكامل.',
+    lessons: 42, color: '#1e3c73',
+    chapters: ['Limits & Continuity', 'Differentiation Rules', 'Chain Rule & Implicit Diff.', 'Applications: Extrema & Optimization', 'Introduction to Integration'],
+    chapters_ar: ['النهايات والاتصال', 'قواعد الاشتقاق الأساسية', 'قاعدة السلسلة والاشتقاق الضمني', 'تطبيقات التفاضل: القيم القصوى', 'مقدمة في التكامل المحدود وغير المحدود'],
+    flashcards: [
+      { f: 'Fundamental Trig Limit', b: '$\\lim_{x \\to 0} \\frac{\\sin x}{x} = 1$' },
+      { f: 'Product & Quotient Rules', b: '$(uv)\' = u\'v + uv\'$ and $\\left(\\frac{u}{v}\\right)\' = \\frac{u\'v - uv\'}{v^2}$' },
+      { f: 'Derivative of $\\ln(x)$ and $e^{kx}$', b: '$\\frac{d}{dx}(\\ln x) = \\frac{1}{x}$ and $\\frac{d}{dx}(e^{kx}) = k e^{kx}$' },
+      { f: 'Power Rule for Integration', b: '$\\int x^n \\, dx = \\frac{x^{n+1}}{n+1} + C \\quad (n \\neq -1)$' }
+    ],
+    quiz: [
+      { q: 'Evaluate $\\lim_{x \\to 0} \\frac{\\sin(5x)}{x}$:', o: ['1', '5', '0', '1/5'], a: 1, exp: '$\\lim_{x \\to 0} 5 \\cdot \\frac{\\sin(5x)}{5x} = 5(1) = 5$.' },
+      { q: 'Find $\\frac{d}{dx}(x^4 + 3x^2)$:', o: ['$4x^3 + 6x$', '$x^3 + 3x$', '$4x^3 + 3x$', '$12x^2$'], a: 0, exp: 'Apply power rule term by term: $4x^3 + 6x$.' },
+      { q: 'Find $\\frac{d}{dx}(\\cos(2x))$:', o: ['$\\sin(2x)$', '$-\\sin(2x)$', '$-2\\sin(2x)$', '$2\\sin(2x)$'], a: 2, exp: 'By Chain Rule: $-\\sin(2x) \\cdot 2 = -2\\sin(2x)$.' },
+      { q: 'Evaluate $\\int 3x^2 \\, dx$:', o: ['$6x + C$', '$x^3 + C$', '$3x^3 + C$', '$x^2 + C$'], a: 1, exp: '$\\frac{3x^3}{3} + C = x^3 + C$.' },
+      { q: 'At a local maximum, if $f\'(c)=0$, then $f\'\'(c)$ is typically:', o: ['$> 0$', '$< 0$', '$= 0$', '$\\infty$'], a: 1, exp: 'Second derivative test: $f\'\'(c) < 0$ implies concave down (local max).' }
+    ]
+  },
+  {
+    id: 'dm', code: 'CS102', credits: 3, en: 'Discrete Mathematics', ar: 'الرياضيات المنفصلة',
+    desc_en: 'Propositional logic, proofs, sets, relations, combinatorics & graph theory.',
+    desc_ar: 'المنطق الرياضي، طرق البرهان، المجموعات، العلاقات، التباديل والتوافيق والرسوم البيانية.',
+    lessons: 38, color: '#4a0e2e',
+    chapters: ['Propositional & Predicate Logic', 'Sets, Venn Diagrams & Operations', 'Relations & Functions', 'Counting, Permutations & Combinations', 'Graphs & Trees'],
+    chapters_ar: ['المنطق الرياضي والمسورات', 'المجموعات والعمليات عليها', 'العلاقات والدوال', 'طرق العد والتباديل والتوافيق', 'الرسوم البيانية والأشجار'],
+    flashcards: [
+      { f: 'De Morgan’s Laws in Logic', b: '$\\neg(p \\land q) \\equiv \\neg p \\lor \\neg q$ and $\\neg(p \\lor q) \\equiv \\neg p \\land \\neg q$' },
+      { f: 'Cardinality of Power Set $|\\mathcal{P}(A)|$', b: 'If $|A| = n$, then $|\\mathcal{P}(A)| = 2^n$' },
+      { f: 'Combinations Formula $C(n, r)$', b: '$\\binom{n}{r} = \\frac{n!}{r!(n - r)!}$' },
+      { f: 'Handshaking Theorem in Graphs', b: '$\\sum_{v \\in V} \\deg(v) = 2|E|$' }
+    ],
+    quiz: [
+      { q: 'Which is logically equivalent to $p \\rightarrow q$?', o: ['$\\neg p \\lor q$', '$p \\land \\neg q$', '$q \\rightarrow p$', '$\\neg p \\land q$'], a: 0, exp: 'Conditional implication $p \\rightarrow q \\equiv \\neg p \\lor q$.' },
+      { q: 'If $|A| = 4$, how many subsets does $A$ have?', o: ['8', '12', '16', '24'], a: 2, exp: '$|\\mathcal{P}(A)| = 2^4 = 16$.' },
+      { q: 'Calculate $C(6, 2) = \\binom{6}{2}$:', o: ['12', '15', '30', '36'], a: 1, exp: '$\\frac{6 \\times 5}{2 \\times 1} = 15$.' },
+      { q: 'A simple connected tree with $10$ vertices has how many edges?', o: ['8', '9', '10', '11'], a: 1, exp: 'Every tree on $n$ vertices has exactly $n - 1 = 9$ edges.' },
+      { q: 'A function that is both injective and surjective is:', o: ['Inverse', 'Bijective', 'Reflexive', 'Transitive'], a: 1, exp: 'One-to-one (injective) + onto (surjective) = Bijective.' }
+    ]
+  }
+];
+
+/* Pre-populated High-Value Community Notes */
+const DEFAULT_COMMUNITY = [
+  { id: 'c1', code: 'MA101', title: 'Calculus I — Complete Derivatives & Limits Mind Map', desc: 'All trigonometric limits, chain rule tricks, and optimization steps in 4 clean pages.', author: 'Mariam Tarek', votes: 42, ratingSum: 205, ratingCount: 42, status: 'approved', link: DRIVE },
+  { id: 'c2', code: 'CS102', title: 'Discrete Math — Logic & Truth Tables Cheat Sheet', desc: 'De Morgan laws, logical equivalences, and set identities summarized for Midterm.', author: 'Youssef Adel', votes: 37, ratingSum: 178, ratingCount: 37, status: 'approved', link: DRIVE },
+  { id: 'c3', code: 'EC101', title: 'Electronics Lab — KVL, KCL & Diode Solved Problems', desc: 'Step-by-step circuit solutions from EELU sections 1 to 5.', author: 'Salma Hassan', votes: 29, ratingSum: 139, ratingCount: 29, status: 'approved', link: DRIVE },
+  { id: 'c4', code: 'CS101', title: 'Intro to Computers — Binary, Octal & Hex Fast Conversion Guide', desc: 'Quick conversion tables and CPU architecture summary.', author: 'Ahmed Samir', votes: 25, ratingSum: 118, ratingCount: 25, status: 'approved', link: DRIVE }
+];
+
+/* Utility & KaTeX Renderer */
+function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.modal-back.show').forEach(m => m.classList.remove('show')); });
+
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 2600);
+}
+
+function renderMath(el = document.body) {
+  if (window.renderMathInElement) {
+    try {
+      window.renderMathInElement(el, {
+        delimiters: [
+          { left: '$$', right: '$$', display: true },
+          { left: '$', right: '$', display: false }
+        ],
+        throwOnError: false
+      });
+    } catch (e) {}
+  }
+}
+
+/* Theme (Dark / Light Mode) */
+function initTheme() {
+  const saved = localStorage.getItem('eelu_theme') || 'light';
+  document.documentElement.setAttribute('data-theme', saved);
+  document.getElementById('theme-btn').innerHTML = saved === 'dark' ? '<i class="fa-solid fa-sun" style="color:#fcd34d"></i>' : '<i class="fa-solid fa-moon"></i>';
+}
+function toggleTheme() {
+  const cur = document.documentElement.getAttribute('data-theme');
+  const next = cur === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  localStorage.setItem('eelu_theme', next);
+  initTheme();
+}
+
+/* Daily Streak Tracker */
+function initStreak() {
+  const today = new Date().toDateString();
+  const last = localStorage.getItem('eelu_last_visit');
+  let streak = parseInt(localStorage.getItem('eelu_streak') || '1', 10);
+  if (last && last !== today) {
+    const diffDays = Math.round((new Date(today) - new Date(last)) / 86400000);
+    streak = diffDays === 1 ? streak + 1 : 1;
+  }
+  localStorage.setItem('eelu_last_visit', today);
+  localStorage.setItem('eelu_streak', streak);
+  document.getElementById('streak-count').textContent = streak;
+}
+
+/* Exam Countdown */
+function initCountdown() {
+  let target = localStorage.getItem('eelu_exam_date');
+  if (!target) {
+    const d = new Date();
+    d.setDate(d.getDate() + 24);
+    target = d.toISOString().split('T')[0];
+    localStorage.setItem('eelu_exam_date', target);
+  }
+  document.getElementById('exam-date-picker').value = target;
+  document.getElementById('exam-date-label').textContent = `(${target})`;
+  const tick = () => {
+    const diff = new Date(target + 'T09:00:00') - new Date();
+    if (diff <= 0) {
+      document.getElementById('cd-days').textContent = '00';
+      document.getElementById('cd-hours').textContent = '00';
+      document.getElementById('cd-mins').textContent = '00';
+      return;
+    }
+    document.getElementById('cd-days').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+    document.getElementById('cd-hours').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+    document.getElementById('cd-mins').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+  };
+  tick();
+  setInterval(tick, 30000);
+}
+function updateExamDate(val) {
+  if (!val) return;
+  localStorage.setItem('eelu_exam_date', val);
+  initCountdown();
+  toast('Exam countdown updated ✓');
+}
+
+/* Pomodoro Study Timer with Web Audio Chime */
+let pomoSecs = 25 * 60, pomoTimer = null;
+function playChime() {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(587.33, ctx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.35);
+    gain.gain.setValueAtTime(0.15, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.6);
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.start(); osc.stop(ctx.currentTime + 0.6);
+  } catch (e) {}
+}
+function updatePomoUI() {
+  const m = String(Math.floor(pomoSecs / 60)).padStart(2, '0');
+  const s = String(pomoSecs % 60).padStart(2, '0');
+  document.getElementById('pomo-display').textContent = `${m}:${s}`;
+}
+function togglePomo() {
+  const btn = document.getElementById('pomo-toggle');
+  if (pomoTimer) {
+    clearInterval(pomoTimer);
+    pomoTimer = null;
+    btn.innerHTML = '<i class="fa-solid fa-play"></i>';
+  } else {
+    btn.innerHTML = '<i class="fa-solid fa-pause"></i>';
+    pomoTimer = setInterval(() => {
+      if (pomoSecs > 0) {
+        pomoSecs--;
+        updatePomoUI();
+      } else {
+        clearInterval(pomoTimer);
+        pomoTimer = null;
+        btn.innerHTML = '<i class="fa-solid fa-play"></i>';
+        playChime();
+        const mins = parseInt(localStorage.getItem('eelu_focus_mins') || '0', 10) + 25;
+        localStorage.setItem('eelu_focus_mins', mins);
+        addXP(40);
+        toast(LANG === 'en' ? '🎉 25m Focus Session Complete! +40 XP' : '🎉 أنهيت جلسة تركيز 25 دقيقة! +40 نقطة');
+        pomoSecs = 25 * 60;
+        updatePomoUI();
+      }
+    }, 1000);
+  }
+}
+function resetPomo() {
+  if (pomoTimer) { clearInterval(pomoTimer); pomoTimer = null; }
+  document.getElementById('pomo-toggle').innerHTML = '<i class="fa-solid fa-play"></i>';
+  pomoSecs = 25 * 60;
+  updatePomoUI();
+}
+
+/* Gamification: XP, Badges & Leaderboard */
+function getXP() { return parseInt(localStorage.getItem('eelu_xp') || '0', 10); }
+function addXP(pts) {
+  const next = getXP() + pts;
+  localStorage.setItem('eelu_xp', next);
+  renderDashboard();
+  pushUserCloudProgress();
+}
+function bestScore(id) { return parseInt(localStorage.getItem('quiz_' + id) || '0', 10); }
+
+function getCourseProgress(c) {
+  let done = 0;
+  c.chapters.forEach((_, i) => { if (localStorage.getItem('chap_' + c.id + '_' + i) === '1') done++; });
+  return { done, total: c.chapters.length, pct: Math.round((done / c.chapters.length) * 100) };
+}
+
+/* Render Hero & Subject Cards */
+function renderHero() {
+  document.getElementById('hero-subjects').innerHTML = BASE.map(c => `
+    <div onclick='openCourse("${c.id}")' style="cursor:pointer;background:var(--surface-alt);border:1px solid var(--border);border-radius:10px;padding:8px 12px;display:flex;justify-content:space-between;align-items:center">
+      <strong style="font-size:13px">${LANG === 'en' ? c.en : c.ar}</strong>
+      <span style="color:var(--gold);font-weight:800;font-size:12px">${c.code}</span>
+    </div>`).join('');
+  document.getElementById('hero-xp-badge').textContent = `${getXP()} XP`;
+}
+
+function renderCourses() {
+  const rawQ = document.getElementById('search').value || '';
+  const q = rawQ.toLowerCase();
+  const grid = document.getElementById('courses-grid');
+  grid.innerHTML = '';
+
+  BASE.filter(c =>
+    c.en.toLowerCase().includes(q) ||
+    c.ar.includes(rawQ) ||
+    c.code.toLowerCase().includes(q) ||
+    c.chapters.some(ch => ch.toLowerCase().includes(q))
+  ).forEach(c => {
+    const title = LANG === 'en' ? c.en : c.ar;
+    const prog = getCourseProgress(c);
+    const card = document.createElement('div');
+    card.className = 'course';
+    card.innerHTML = `
+      <div class="cover" style="background:linear-gradient(135deg,${c.color},#0a1931)">
+        <div class="code">${c.code} • ${c.credits} Cr</div>
+        <span>${title}</span>
+      </div>
+      <div class="cbody">
+        <small style="color:var(--gold);font-weight:800;font-size:11.5px">
+          ${c.lessons} ${t('lessons')} • ${c.chapters.length} ${t('chaps')} • 📝 ${t('best')}: ${bestScore(c.id)}/${c.quiz.length}
+        </small>
+        <p>${LANG === 'en' ? c.desc_en : c.desc_ar}</p>
+        <div style="margin-bottom:12px">
+          <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);font-weight:700">
+            <span>${t('chapProg')} ${prog.done}/${prog.total}</span>
+            <span>${prog.pct}%</span>
+          </div>
+          <div class="progress"><i style="width:${prog.pct}%"></i></div>
+        </div>
+        <div class="cfoot">
+          <button class="btn btn-dark btn-sm" style="flex:1" onclick='openCourse("${c.id}",0)'>${t('chapters')}</button>
+          <button class="btn btn-soft btn-sm" onclick='openCourse("${c.id}",1)' title="3D Flashcards">🃏</button>
+          <button class="btn btn-gold btn-sm" style="flex:1" onclick='openCourse("${c.id}",2)'>${t('quiz')}</button>
+        </div>
+      </div>`;
+    grid.appendChild(card);
+  });
+}
+
+/* Course Modal State: Tabs (0: Chapters+Notes, 1: Flashcards, 2: Exam Simulator, 3: Files) */
+let curCourseId = null, curTab = 0;
+let fcIndex = 0, fcMastered = {};
+let examMode = false, examTimer = null, examSecsLeft = 300, activeQuizList = [], wrongIndices = [];
+
+function openCourse(id, tab = 0) {
+  const c = BASE.find(x => x.id === id);
+  if (!c) return;
+  curCourseId = id;
+  curTab = tab;
+  fcIndex = 0;
+  wrongIndices = [];
+  if (examTimer) { clearInterval(examTimer); examTimer = null; }
+
+  document.getElementById('m-title').textContent = `${LANG === 'en' ? c.en : c.ar} (${c.code})`;
+  document.getElementById('m-sub').textContent = `${c.lessons} ${t('lessons')} • ${c.flashcards.length} Flashcards • ${t('best')}: ${bestScore(id)}/${c.quiz.length}`;
+  renderModalBody(c);
+  document.getElementById('modal').classList.add('show');
+}
+
+function switchCtab(id, tabIdx) {
+  if (examTimer) { clearInterval(examTimer); examTimer = null; }
+  curTab = tabIdx;
+  const c = BASE.find(x => x.id === id);
+  renderModalBody(c);
+}
+
+function renderModalBody(c) {
+  const body = document.getElementById('m-body');
+  const chapsList = (LANG === 'ar' && c.chapters_ar) ? c.chapters_ar : c.chapters;
+
+  let html = `
+    <div class="tabs-bar">
+      <button class="${curTab === 0 ? 'active' : ''}" onclick='switchCtab("${c.id}",0)'>${t('chapters')}</button>
+      <button class="${curTab === 1 ? 'active' : ''}" onclick='switchCtab("${c.id}",1)'>${t('flashcards')}</button>
+      <button class="${curTab === 2 ? 'active' : ''}" onclick='switchCtab("${c.id}",2)'>${t('quiz')}</button>
+      <button class="${curTab === 3 ? 'active' : ''}" onclick='switchCtab("${c.id}",3)'>${t('files')}</button>
+    </div>`;
+
+  /* Tab 0: Chapters + Sticky Notes */
+  if (curTab === 0) {
+    const prog = getCourseProgress(c);
+    html += `
+      <div style="margin-bottom:12px">
+        <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700">
+          <span>${t('chapProg')} ${prog.done}/${prog.total}</span><span>${prog.pct}%</span>
+        </div>
+        <div class="progress"><i style="width:${prog.pct}%"></i></div>
+      </div>
+      <div>
+        ${chapsList.map((ch, i) => {
+          const done = localStorage.getItem('chap_' + c.id + '_' + i) === '1';
+          const savedNote = localStorage.getItem('note_' + c.id + '_' + i) || '';
+          return `
+            <div class="chap">
+              <div class="chap-top">
+                <input type="checkbox" ${done ? 'checked' : ''} onchange='toggleChap("${c.id}",${i},this.checked)'>
+                <div style="flex:1">
+                  <strong>${i + 1}. ${ch}</strong>
+                  <div style="font-size:12px;color:var(--muted)">
+                    <a href="#" onclick='openDrivePreview();return false' style="color:var(--gold);font-weight:700">${t('openDrive')}</a>
+                  </div>
+                </div>
+                <button class="btn btn-soft btn-sm" onclick='toggleNoteBox("nb_${c.id}_${i}")'>
+                  📝 ${t('noteBtn')} ${savedNote ? '●' : ''}
+                </button>
+              </div>
+              <div class="note-box ${savedNote ? 'open' : ''}" id="nb_${c.id}_${i}">
+                <textarea id="nt_${c.id}_${i}" placeholder="Write formulas, key definitions, or exam hints...">${savedNote}</textarea>
+                <button class="btn btn-gold btn-sm" style="margin-top:6px" onclick='saveChapNote("${c.id}",${i})'>💾 Save Note</button>
+              </div>
+            </div>`;
+        }).join('')}
+      </div>`;
+  }
+
+  /* Tab 1: 3D Flashcards */
+  if (curTab === 1) {
+    const cards = c.flashcards;
+    const card = cards[fcIndex % cards.length];
+    const masteredCount = Object.keys(fcMastered).filter(k => k.startsWith(c.id + '_') && fcMastered[k]).length;
+    html += `
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700">
+        <span>Card ${(fcIndex % cards.length) + 1} / ${cards.length}</span>
+        <span style="color:var(--success)">✅ Mastered: ${masteredCount}/${cards.length}</span>
+      </div>
+      <div class="fc-wrap">
+        <div class="fc-card" id="active-fc" onclick="flipCard()">
+          <div class="fc-face fc-front">
+            <small style="color:var(--gold2);letter-spacing:2px;font-size:11px;margin-bottom:10px">${t('cardFront')}</small>
+            <div style="font-size:19px;font-weight:700;line-height:1.5">${card.f}</div>
+            <small style="opacity:.7;margin-top:16px;font-size:11.5px"><i class="fa-solid fa-rotate"></i> ${t('flipHint')}</small>
+          </div>
+          <div class="fc-face fc-back">
+            <small style="color:var(--gold);letter-spacing:2px;font-size:11px;margin-bottom:10px">${t('cardBack')}</small>
+            <div style="font-size:17px;font-weight:700;line-height:1.6">${card.b}</div>
+          </div>
+        </div>
+      </div>
+      <div class="fc-controls">
+        <button class="btn btn-soft btn-sm" onclick='stepFlashcard("${c.id}", -1)'>◀ Prev</button>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-soft btn-sm" onclick='markFlashcard("${c.id}", false)'>${t('reviewAgain')}</button>
+          <button class="btn btn-gold btn-sm" onclick='markFlashcard("${c.id}", true)'>${t('knewIt')}</button>
+        </div>
+        <button class="btn btn-soft btn-sm" onclick='stepFlashcard("${c.id}", 1)'>Next ▶</button>
+      </div>`;
+  }
+
+  /* Tab 2: Quiz & Timed Exam Simulator */
+  if (curTab === 2) {
+    if (!activeQuizList.length || activeQuizList[0]._cid !== c.id) {
+      buildQuizList(c, false);
+    }
+    html += `
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;background:var(--surface-alt);padding:10px 12px;border-radius:12px">
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button class="btn btn-sm ${!examMode ? 'btn-dark' : 'btn-soft'}" onclick='setQuizMode("${c.id}", false)'>${t('practiceMode')}</button>
+          <button class="btn btn-sm ${examMode ? 'btn-gold' : 'btn-soft'}" onclick='setQuizMode("${c.id}", true)'>⏱️ ${t('examMode')}</button>
+        </div>
+        ${examMode ? `<div style="font-weight:800;color:var(--danger);font-size:14px">⏱️ <span id="exam-timer-txt">05:00</span></div>` : ''}
+      </div>
+      <div id="quiz-area">
+        ${activeQuizList.map((qq, qi) => `
+          <div class="q" id="q_${c.id}_${qi}">
+            <strong>Q${qi + 1}. ${qq.q}</strong>
+            ${qq.shuffledOpts.map((opObj, oi) => `
+              <label data-orig="${opObj.origIdx}">
+                <input type="radio" name="qq_${c.id}_${qi}" value="${opObj.origIdx}" style="margin-inline-end:8px">${opObj.text}
+              </label>`).join('')}
+            <div class="q-exp" id="exp_${c.id}_${qi}" style="display:none"></div>
+          </div>`).join('')}
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-gold" style="flex:1" onclick='submitQuiz("${c.id}")'>${t('submit')}</button>
+          <button class="btn btn-dark" onclick='setQuizMode("${c.id}", ${examMode})'>${t('retry')}</button>
+        </div>
+        <div id="quiz-res" style="margin-top:12px"></div>
+      </div>`;
+  }
+
+  /* Tab 3: Files & Drive */
+  if (curTab === 3) {
+    html += `
+      <div class="chap" style="display:flex;justify-content:space-between;align-items:center">
+        <div><strong>👁️ Embedded Drive Folder</strong><div style="font-size:12px;color:var(--muted)">View all PDFs inside the platform</div></div>
+        <button class="btn btn-gold btn-sm" onclick="closeModal('modal');openDrivePreview()">Preview</button>
+      </div>
+      <div class="chap" style="display:flex;justify-content:space-between;align-items:center">
+        <div><strong>📂 Official EELU Drive Repository</strong><div style="font-size:12px;color:var(--muted)">Lectures, Sections & Past Exams</div></div>
+        <a href="${DRIVE}" target="_blank" class="btn btn-dark btn-sm">${t('open')} ↗</a>
+      </div>`;
+  }
+
+  body.innerHTML = html;
+  renderMath(body);
+  if (curTab === 2 && examMode) startExamTimer(c.id);
+}
+
+/* Chapter & Sticky Note Actions */
+function toggleChap(id, i, v) {
+  localStorage.setItem('chap_' + id + '_' + i, v ? '1' : '0');
+  if (v) addXP(15);
+  else pushUserCloudProgress();
+  toast(v ? t('chapDone') : t('unchecked'));
+  const c = BASE.find(x => x.id === id);
+  if (c) renderModalBody(c);
+  renderCourses();
+  renderDashboard();
+}
+function toggleNoteBox(boxId) {
+  document.getElementById(boxId).classList.toggle('open');
+}
+function saveChapNote(id, i) {
+  const val = document.getElementById(`nt_${id}_${i}`).value;
+  localStorage.setItem('note_' + id + '_' + i, val);
+  pushUserCloudProgress();
+  toast(t('noteSaved'));
+}
+
+/* 3D Flashcards Logic */
+function flipCard() {
+  document.getElementById('active-fc')?.classList.toggle('flipped');
+}
+function stepFlashcard(id, dir) {
+  const c = BASE.find(x => x.id === id);
+  fcIndex = (fcIndex + dir + c.flashcards.length) % c.flashcards.length;
+  renderModalBody(c);
+}
+function markFlashcard(id, mastered) {
+  const c = BASE.find(x => x.id === id);
+  const key = `${id}_${fcIndex % c.flashcards.length}`;
+  if (mastered && !fcMastered[key]) addXP(5);
+  fcMastered[key] = mastered;
+  stepFlashcard(id, 1);
+}
+
+/* Exam Simulator & Mistake Drill */
+function shuffleArray(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+function buildQuizList(c, isExam, subsetIndices = null) {
+  let source = c.quiz.map((q, idx) => ({ ...q, _origQIdx: idx, _cid: c.id }));
+  if (subsetIndices && subsetIndices.length) {
+    source = source.filter(q => subsetIndices.includes(q._origQIdx));
+  }
+  if (isExam) source = shuffleArray(source);
+  activeQuizList = source.map(q => {
+    const opts = q.o.map((text, origIdx) => ({ text, origIdx }));
+    return { ...q, shuffledOpts: isExam ? shuffleArray(opts) : opts };
+  });
+}
+function setQuizMode(id, isExam) {
+  if (examTimer) { clearInterval(examTimer); examTimer = null; }
+  examMode = isExam;
+  const c = BASE.find(x => x.id === id);
+  buildQuizList(c, isExam);
+  renderModalBody(c);
+}
+function startExamTimer(id) {
+  examSecsLeft = activeQuizList.length * 45;
+  const updateTxt = () => {
+    const el = document.getElementById('exam-timer-txt');
+    if (!el) return;
+    const m = String(Math.floor(examSecsLeft / 60)).padStart(2, '0');
+    const s = String(examSecsLeft % 60).padStart(2, '0');
+    el.textContent = `${m}:${s}`;
+  };
+  updateTxt();
+  examTimer = setInterval(() => {
+    examSecsLeft--;
+    updateTxt();
+    if (examSecsLeft <= 0) {
+      clearInterval(examTimer);
+      examTimer = null;
+      submitQuiz(id);
+    }
+  }, 1000);
+}
+function submitQuiz(id) {
+  if (examTimer) { clearInterval(examTimer); examTimer = null; }
+  const c = BASE.find(x => x.id === id);
+  let score = 0;
+  wrongIndices = [];
+
+  activeQuizList.forEach((qq, qi) => {
+    const sel = document.querySelector(`input[name="qq_${id}_${qi}"]:checked`);
+    const box = document.getElementById(`q_${id}_${qi}`);
+    box.querySelectorAll('label').forEach(l => {
+      l.classList.remove('correct', 'wrong');
+      if (parseInt(l.getAttribute('data-orig'), 10) === qq.a) l.classList.add('correct');
+    });
+
+    if (sel && parseInt(sel.value, 10) === qq.a) {
+      score++;
+    } else {
+      wrongIndices.push(qq._origQIdx);
+      if (sel) {
+        box.querySelectorAll('label').forEach(l => {
+          if (parseInt(l.getAttribute('data-orig'), 10) === parseInt(sel.value, 10)) l.classList.add('wrong');
+        });
+      }
+    }
+
+    const expEl = document.getElementById(`exp_${id}_${qi}`);
+    if (expEl) {
+      expEl.style.display = 'block';
+      expEl.innerHTML = `<strong>${t('correctAns')}</strong> ${qq.o[qq.a]} — ${qq.exp}`;
+    }
+  });
+
+  const prev = bestScore(id);
+  if (activeQuizList.length === c.quiz.length && score > prev) {
+    localStorage.setItem('quiz_' + id, score);
+    addXP(30);
+  } else {
+    addXP(score * 3);
+  }
+
+  const drillBtn = wrongIndices.length
+    ? `<button class="btn btn-dark btn-sm" style="margin-top:8px" onclick='drillMistakes("${id}")'>${t('drillMistakes')} (${wrongIndices.length})</button>`
+    : '';
+
+  const resEl = document.getElementById('quiz-res');
+  resEl.innerHTML = `
+    <div style="background:${score >= activeQuizList.length * 0.6 ? 'rgba(22,163,74,.18)' : 'rgba(234,179,8,.2)'};border:1px solid var(--gold);border-radius:12px;padding:14px;text-align:center;font-weight:800">
+      ${t('yourScore')} ${score}/${activeQuizList.length} ${score >= activeQuizList.length * 0.6 ? t('excellent') : t('keepPrac')}
+      ${score > prev && activeQuizList.length === c.quiz.length ? `<div style="color:var(--gold);margin-top:4px">${t('newBest')}</div>` : ''}
+      <div>${drillBtn}</div>
+    </div>`;
+  renderMath(document.getElementById('quiz-area'));
+  renderCourses();
+  renderDashboard();
+}
+function drillMistakes(id) {
+  const c = BASE.find(x => x.id === id);
+  buildQuizList(c, false, wrongIndices);
+  renderModalBody(c);
+}
+
+/* Dashboard, Leaderboard & EELU GPA Calculator */
+const GPA_GRADES = [
+  { label: 'A+ (97-100)', pts: 4.0 },
+  { label: 'A  (93-96)', pts: 4.0 },
+  { label: 'A- (89-92)', pts: 3.7 },
+  { label: 'B+ (84-88)', pts: 3.3 },
+  { label: 'B  (80-83)', pts: 3.0 },
+  { label: 'B- (76-79)', pts: 2.7 },
+  { label: 'C+ (73-75)', pts: 2.3 },
+  { label: 'C  (70-72)', pts: 2.0 },
+  { label: 'D  (60-69)', pts: 1.0 },
+  { label: 'F  (< 60)', pts: 0.0 }
+];
+let selectedGrades = { intro: 4.0, elec: 3.7, m0: 4.0, m1: 3.7, dm: 4.0 };
+
+function switchDashTab(idx) {
+  [0, 1, 2].forEach(i => {
+    document.getElementById('dtab-' + i).classList.toggle('active', i === idx);
+    document.getElementById('dash-tab-' + i).style.display = i === idx ? 'block' : 'none';
+  });
+}
+
+function renderDashboard() {
+  const s = session(), u = getUsers();
+  const displayName = fbUser?.displayName || s?.name || ((s && u[s.email]) ? u[s.email].name : (LANG === 'en' ? 'You (Guest)' : 'أنت (زائر)'));
+  document.getElementById('dash-name').textContent = displayName;
+  document.getElementById('dash-email').textContent = fbUser?.email || (s ? s.email : (LANG === 'en' ? 'Sign in with Google to sync devices' : 'سجل دخول بجوجل لمزامنة أجهزتك'));
+  document.getElementById('dash-avatar').textContent = displayName[0].toUpperCase();
+
+  const xp = getXP();
+  const level = Math.floor(xp / 200) + 1;
+  const xpInLevel = xp % 200;
+  document.getElementById('rank-title').textContent = `Level ${level} • ${xp >= 400 ? 'Dean’s List' : xp >= 200 ? 'Scholar' : 'Freshman'}`;
+  document.getElementById('xp-next-label').textContent = `${xpInLevel} / 200 XP`;
+  document.getElementById('xp-bar').style.width = `${(xpInLevel / 200) * 100}%`;
+  document.getElementById('hero-xp-badge').textContent = `${xp} XP`;
+
+  let doneChaps = 0, totalChaps = 0;
+  BASE.forEach(c => {
+    const p = getCourseProgress(c);
+    doneChaps += p.done;
+    totalChaps += p.total;
+  });
+
+  document.getElementById('stat-xp').textContent = xp;
+  document.getElementById('stat-chaps').textContent = `${doneChaps}/${totalChaps}`;
+  document.getElementById('stat-focus').textContent = `${localStorage.getItem('eelu_focus_mins') || 0}m`;
+
+  /* Badges */
+  const customUploads = getAllCommunityNotes().filter(n => !DEFAULT_COMMUNITY.some(d => d.id === n.id));
+  const badges = [
+    { icon: '🔥', en: 'Streak Starter', ar: 'بداية الالتزام', ok: parseInt(localStorage.getItem('eelu_streak') || '1', 10) >= 1 },
+    { icon: '🧮', en: 'Calculus Wizard', ar: 'وحش التفاضل', ok: bestScore('m1') >= 5 },
+    { icon: '⚡', en: 'Circuit Master', ar: 'خبير الدوائر', ok: bestScore('elec') >= 5 },
+    { icon: '🤝', en: 'Top Contributor', ar: 'مساهم نشط', ok: customUploads.length >= 1 },
+    { icon: '👑', en: '200 XP Scholar', ar: 'متفوق 200 نقطة', ok: xp >= 200 }
+  ];
+  document.getElementById('badges-container').innerHTML = badges.map(b => `
+    <div class="badge-item ${b.ok ? 'unlocked' : ''}">
+      <span>${b.icon}</span>
+      <span>${LANG === 'en' ? b.en : b.ar}</span>
+    </div>
+  `).join('');
+
+  /* Subject Progress List */
+  document.getElementById('enroll-list').innerHTML = BASE.map(c => {
+    const p = getCourseProgress(c);
+    return `
+      <div class="enroll-card">
+        <div style="flex:1">
+          <strong>${LANG === 'en' ? c.en : c.ar} (${c.code})</strong>
+          <div style="font-size:12px;color:var(--muted);margin-top:3px">${t('best')}: ${bestScore(c.id)}/${c.quiz.length} • ${t('chapProg')} ${p.done}/${p.total} (${p.pct}%)</div>
+          <div class="progress"><i style="width:${p.pct}%"></i></div>
+        </div>
+        <button class="btn btn-dark btn-sm" onclick='openCourse("${c.id}",0)'>${t('open')}</button>
+      </div>`;
+  }).join('');
+
+  /* Cohort Leaderboard */
+  const basePeers = [
+    { name: 'Mariam Tarek', xp: 540, badge: '👑' },
+    { name: 'Youssef Adel', xp: 420, badge: '⚡' },
+    { name: 'Salma Hassan', xp: 310, badge: '🧮' },
+    { name: 'Ahmed Samir', xp: 215, badge: '🔥' }
+  ];
+  const livePeers = (cloudLeaderboardDocs || []).filter(p => !fbUser || p.uid !== fbUser.uid);
+  const peers = [
+    ...livePeers,
+    ...basePeers,
+    { name: displayName, xp: xp, badge: '🎓', isMe: true }
+  ].sort((a, b) => b.xp - a.xp);
+
+  const myRank = peers.findIndex(p => p.isMe) + 1;
+  document.getElementById('stat-rank').textContent = `#${myRank}`;
+  document.getElementById('leaderboard-list').innerHTML = peers.map((p, idx) => `
+    <div class="lb-row ${p.isMe ? 'me' : ''}">
+      <div style="display:flex;align-items:center;gap:10px">
+        <strong style="width:24px;color:var(--gold)">#${idx + 1}</strong>
+        <span>${p.badge || '🎓'} <strong>${p.name}</strong></span>
+      </div>
+      <span style="font-weight:800;color:var(--gold)">${p.xp} XP</span>
+    </div>`).join('');
+
+  /* GPA Calculator Rows */
+  document.getElementById('gpa-rows').innerHTML = BASE.map(c => `
+    <div class="enroll-card" style="padding:10px 12px">
+      <div><strong>${LANG === 'en' ? c.en : c.ar}</strong> <small style="color:var(--muted)">(${c.credits} Credits)</small></div>
+      <select class="inp" style="width:150px;margin:0" onchange='updateGPAGrade("${c.id}", this.value)'>
+        ${GPA_GRADES.map(g => `<option value="${g.pts}" ${selectedGrades[c.id] === g.pts ? 'selected' : ''}>${g.label}</option>`).join('')}
+      </select>
+    </div>`).join('');
+  calcGPA();
+}
+
+function updateGPAGrade(id, pts) {
+  selectedGrades[id] = parseFloat(pts);
+  calcGPA();
+}
+function calcGPA() {
+  let totalPts = 0, totalCr = 0;
+  BASE.forEach(c => {
+    totalPts += (selectedGrades[c.id] ?? 4.0) * c.credits;
+    totalCr += c.credits;
+  });
+  document.getElementById('gpa-result').textContent = `${(totalPts / totalCr).toFixed(2)} / 4.00`;
+}
+
+/* Community Notes, Admin Approval & Upvotes/Stars Ranking */
+let commFilter = 'ALL';
+function getAllCommunityNotes() {
+  const localCustom = JSON.parse(localStorage.getItem('eelu_custom_notes') || '[]');
+  const cloudList = cloudCommunityDocs || [];
+  return [...cloudList, ...localCustom, ...DEFAULT_COMMUNITY];
+}
+
+function renderCommunity() {
+  const filtersEl = document.getElementById('comm-filters');
+  const codes = ['ALL', 'CS101', 'EC101', 'MA001', 'MA101', 'CS102'];
+  filtersEl.innerHTML = codes.map(code => `
+    <button class="btn btn-sm ${commFilter === code ? 'btn-dark' : 'btn-soft'}" onclick='setCommFilter("${code}")'>${code === 'ALL' ? (LANG === 'en' ? 'All Subjects' : 'كل المواد') : code}</button>
+  `).join('');
+
+  const allNotes = getAllCommunityNotes();
+  const pendingNotes = allNotes.filter(n => n.status === 'pending');
+  const pendingBadge = document.getElementById('pending-badge-count');
+  if (pendingBadge) pendingBadge.textContent = pendingNotes.length;
+
+  /* Render Admin Moderation Queue */
+  const adminListEl = document.getElementById('admin-pending-list');
+  if (adminListEl) {
+    adminListEl.innerHTML = pendingNotes.length
+      ? pendingNotes.map(n => `
+        <div class="enroll-card" style="margin-bottom:8px">
+          <div style="flex:1">
+            <span class="pending-tag">⏳ Pending Review</span> <strong>[${n.code}] ${n.title}</strong>
+            <div style="font-size:12px;color:var(--muted);margin-top:3px">${n.desc} • 👤 ${n.author} • <a href="${n.link}" target="_blank" style="color:var(--gold)">Inspect Link</a></div>
+          </div>
+          <div style="display:flex;gap:6px">
+            <button class="btn btn-gold btn-sm" onclick='approveNote("${n.id}")'>✅ ${LANG === 'en' ? 'Approve' : 'قبول'}</button>
+            <button class="btn btn-soft btn-sm" style="color:var(--danger)" onclick='rejectNote("${n.id}")'>✕ ${LANG === 'en' ? 'Reject' : 'رفض'}</button>
+          </div>
+        </div>
+      `).join('')
+      : `<p style="font-size:13px;color:var(--muted)">${LANG === 'en' ? 'No pending summaries in the moderation queue.' : 'لا توجد ملخصات معلقة بانتظار المراجعة حالياً.'}</p>`;
+  }
+
+  /* Filter Approved & Sort by Upvotes + Star Rating */
+  const voted = JSON.parse(localStorage.getItem('eelu_voted') || '[]');
+  const userStars = JSON.parse(localStorage.getItem('eelu_user_stars') || '{}');
+  const grid = document.getElementById('comm-grid');
+
+  const approvedList = allNotes
+    .filter(n => (n.status || 'approved') === 'approved')
+    .filter(n => commFilter === 'ALL' || n.code === commFilter)
+    .sort((a, b) => {
+      const scoreA = (a.votes || 0) + (voted.includes(a.id) ? 1 : 0);
+      const scoreB = (b.votes || 0) + (voted.includes(b.id) ? 1 : 0);
+      return scoreB - scoreA;
+    });
+
+  grid.innerHTML = approvedList.map(n => {
+    const isVoted = voted.includes(n.id);
+    const totalVotes = (n.votes || 0) + (isVoted ? 1 : 0);
+    const rCount = (n.ratingCount || 1) + (userStars[n.id] ? 1 : 0);
+    const rSum = (n.ratingSum || 4.8) + (userStars[n.id] || 0);
+    const avgStars = (rSum / rCount).toFixed(1);
+    const myStar = userStars[n.id] || 0;
+
+    return `
+      <div class="comm-card">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+            <span style="background:var(--navy);color:var(--gold2);font-size:11px;font-weight:800;padding:3px 9px;border-radius:20px">${n.code}</span>
+            <div style="display:flex;align-items:center;gap:8px">
+              <span style="font-size:12px;font-weight:700;color:#f59e0b">★ ${avgStars}</span>
+              <button class="upvote-btn ${isVoted ? 'voted' : ''}" onclick='toggleUpvote("${n.id}")'>
+                ▲ ${totalVotes}
+              </button>
+            </div>
+          </div>
+          <h4 style="font-size:15px;margin-bottom:6px;line-height:1.4">${n.title}</h4>
+          <p style="font-size:13px;color:var(--muted);line-height:1.5;margin-bottom:10px">${n.desc}</p>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:12px">
+            <span style="color:var(--muted)">${LANG === 'en' ? 'Rate:' : 'تقييمك:'}</span>
+            <div class="star-rating">
+              ${[1, 2, 3, 4, 5].map(st => `<span onclick='rateNote("${n.id}", ${st})'>${st <= myStar ? '★' : '☆'}</span>`).join('')}
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px dashed var(--border);padding-top:10px;font-size:12px">
+            <span style="color:var(--muted)">👤 ${n.author}</span>
+            <a href="${n.link || DRIVE}" target="_blank" class="btn btn-soft btn-sm">📂 ${t('open')}</a>
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function toggleAdminPanel() {
+  const box = document.getElementById('admin-moderation-box');
+  box.style.display = box.style.display === 'none' ? 'block' : 'none';
+}
+
+async function approveNote(id) {
+  if (isCloudLive && fbDb && cloudCommunityDocs?.some(x => x.id === id)) {
+    await updateDoc(doc(fbDb, 'artifacts', APP_NAMESPACE, 'public', 'data', 'community_notes', id), { status: 'approved' });
+  } else {
+    const arr = JSON.parse(localStorage.getItem('eelu_custom_notes') || '[]');
+    const item = arr.find(x => x.id === id);
+    if (item) item.status = 'approved';
+    localStorage.setItem('eelu_custom_notes', JSON.stringify(arr));
+  }
+  toast(LANG === 'en' ? '✅ Summary Approved & Published!' : '✅ تمت الموافقة ونشر الملخص للدفعة!');
+  renderCommunity();
+}
+
+async function rejectNote(id) {
+  if (isCloudLive && fbDb && cloudCommunityDocs?.some(x => x.id === id)) {
+    await deleteDoc(doc(fbDb, 'artifacts', APP_NAMESPACE, 'public', 'data', 'community_notes', id));
+  } else {
+    let arr = JSON.parse(localStorage.getItem('eelu_custom_notes') || '[]');
+    arr = arr.filter(x => x.id !== id);
+    localStorage.setItem('eelu_custom_notes', JSON.stringify(arr));
+  }
+  toast(LANG === 'en' ? 'Summary removed from queue' : 'تم رفض وحذف الملخص');
+  renderCommunity();
+}
+
+function setCommFilter(code) { commFilter = code; renderCommunity(); }
+
+async function toggleUpvote(id) {
+  let voted = JSON.parse(localStorage.getItem('eelu_voted') || '[]');
+  const already = voted.includes(id);
+  if (already) {
+    voted = voted.filter(x => x !== id);
+  } else {
+    voted.push(id);
+    addXP(3);
+  }
+  localStorage.setItem('eelu_voted', JSON.stringify(voted));
+
+  if (isCloudLive && fbDb && cloudCommunityDocs?.some(x => x.id === id)) {
+    const target = cloudCommunityDocs.find(x => x.id === id);
+    await updateDoc(doc(fbDb, 'artifacts', APP_NAMESPACE, 'public', 'data', 'community_notes', id), {
+      votes: Math.max(0, (target.votes || 0) + (already ? -1 : 1))
+    });
+  }
+  renderCommunity();
+}
+
+async function rateNote(id, stars) {
+  const userStars = JSON.parse(localStorage.getItem('eelu_user_stars') || '{}');
+  const prevStars = userStars[id] || 0;
+  userStars[id] = stars;
+  localStorage.setItem('eelu_user_stars', JSON.stringify(userStars));
+  if (!prevStars) addXP(2);
+
+  if (isCloudLive && fbDb && cloudCommunityDocs?.some(x => x.id === id)) {
+    const target = cloudCommunityDocs.find(x => x.id === id);
+    await updateDoc(doc(fbDb, 'artifacts', APP_NAMESPACE, 'public', 'data', 'community_notes', id), {
+      ratingSum: (target.ratingSum || 0) - prevStars + stars,
+      ratingCount: (target.ratingCount || 0) + (prevStars ? 0 : 1)
+    });
+  }
+  toast(LANG === 'en' ? `Rated ${stars} ★` : `تم التقييم ${stars} ★`);
+  renderCommunity();
+}
+
+/* Upload Summary Handler */
+function openUpload() {
+  document.getElementById('upload-modal').classList.add('show');
+}
+
+async function handleUpload() {
+  const title = document.getElementById('up-title').value.trim();
+  const code = document.getElementById('up-cat').value;
+  const desc = document.getElementById('up-desc').value.trim() || 'Student shared summary';
+  const link = document.getElementById('up-file').value.trim() || DRIVE;
+  if (!title) return toast(t('addTitle'));
+
+  const s = session(), u = getUsers();
+  const author = fbUser?.displayName || s?.name || ((s && u[s.email]) ? u[s.email].name : 'EELU Student');
+  const noteObj = {
+    code,
+    title,
+    desc,
+    author,
+    votes: 1,
+    ratingSum: 5,
+    ratingCount: 1,
+    status: 'pending',
+    link,
+    createdAt: Date.now()
+  };
+
+  if (isCloudLive && fbDb) {
+    try {
+      await addDoc(collection(fbDb, 'artifacts', APP_NAMESPACE, 'public', 'data', 'community_notes'), noteObj);
+    } catch (e) {
+      const arr = JSON.parse(localStorage.getItem('eelu_custom_notes') || '[]');
+      arr.unshift({ id: 'u_' + Date.now(), ...noteObj });
+      localStorage.setItem('eelu_custom_notes', JSON.stringify(arr));
+    }
+  } else {
+    const arr = JSON.parse(localStorage.getItem('eelu_custom_notes') || '[]');
+    arr.unshift({ id: 'u_' + Date.now(), ...noteObj });
+    localStorage.setItem('eelu_custom_notes', JSON.stringify(arr));
+  }
+
+  document.getElementById('up-title').value = '';
+  document.getElementById('up-desc').value = '';
+  document.getElementById('up-file').value = '';
+  closeModal('upload-modal');
+  addXP(50);
+  toast(t('published'));
+  renderCommunity();
+}
+
+/* Embedded Drive Preview */
+function openDrivePreview() {
+  document.getElementById('drive-modal').classList.add('show');
+}
+
+/* Auth & User Profile Handlers */
+function openAuth() {
+  document.getElementById('auth-modal').classList.add('show');
+}
+function switchTab(tab) {
+  document.getElementById('tab-login').classList.toggle('active', tab === 'login');
+  document.getElementById('tab-signup').classList.toggle('active', tab === 'signup');
+  document.getElementById('login-form').style.display = tab === 'login' ? 'block' : 'none';
+  document.getElementById('signup-form').style.display = tab === 'signup' ? 'block' : 'none';
+}
+function getUsers() {
+  try { return JSON.parse(localStorage.getItem('eelu_users') || '{}'); } catch { return {}; }
+}
+function session() {
+  try { return JSON.parse(localStorage.getItem('eelu_session') || 'null'); } catch { return null; }
+}
+function ekey() {
+  const s = session();
+  return s ? 'eelu_en_' + s.email : 'eelu_en_guest';
+}
+
+async function handleGoogleSignIn() {
+  if (!isCloudLive || !fbAuth) {
+    toast(LANG === 'en' ? 'Connect Firebase Cloud first or use Local Profile below' : 'اربط سحابة Firebase أولاً أو استخدم الدخول المحلي');
+    return;
+  }
+  try {
+    const provider = new GoogleAuthProvider();
+    const res = await signInWithPopup(fbAuth, provider);
+    fbUser = res.user;
+    localStorage.setItem('eelu_session', JSON.stringify({
+      email: fbUser.email,
+      name: fbUser.displayName || fbUser.email.split('@')[0],
+      photo: fbUser.photoURL || '',
+      uid: fbUser.uid,
+      provider: 'google'
+    }));
+    await pullUserCloudProgress(fbUser.uid);
+    closeModal('auth-modal');
+    updateAuthUI();
+    renderDashboard();
+    toast(t('welcome') + (fbUser.displayName || 'Student'));
+  } catch (err) {
+    toast(LANG === 'en' ? 'Google Sign-In requires an authorized web domain (e.g. Netlify/Vercel).' : 'دخول جوجل يتطلب رفع الموقع على استضافة وإضافة الدومين في Firebase.');
+  }
+}
+
+function handleSignup() {
+  const name = document.getElementById('su-name').value.trim();
+  const email = document.getElementById('su-email').value.trim().toLowerCase();
+  const pass = document.getElementById('su-pass').value;
+  if (!name || !email || !pass) return toast(t('fillAll'));
+  const users = getUsers();
+  if (users[email]) return toast(t('existsLogin'));
+  users[email] = { name, pass };
+  localStorage.setItem('eelu_users', JSON.stringify(users));
+  localStorage.setItem('eelu_session', JSON.stringify({ email, name }));
+  addXP(25);
+  closeModal('auth-modal');
+  updateAuthUI();
+  renderDashboard();
+  toast(t('welcome') + name);
+}
+
+function handleLogin() {
+  const email = document.getElementById('li-email').value.trim().toLowerCase();
+  const pass = document.getElementById('li-pass').value;
+  const users = getUsers();
+  if (!users[email] || users[email].pass !== pass) return toast(t('wrongCred'));
+  localStorage.setItem('eelu_session', JSON.stringify({ email, name: users[email].name }));
+  closeModal('auth-modal');
+  updateAuthUI();
+  renderDashboard();
+  toast(t('welcomeBack'));
+}
+
+async function logoutUser() {
+  if (fbAuth && fbUser) {
+    try { await signOut(fbAuth); } catch (e) {}
+    fbUser = null;
+  }
+  localStorage.removeItem('eelu_session');
+  updateAuthUI();
+  renderDashboard();
+  toast(LANG === 'en' ? 'Signed out' : 'تم تسجيل الخروج');
+}
+
+function updateAuthUI() {
+  const s = session(), u = getUsers();
+  const chip = document.getElementById('user-chip');
+  const loginBtn = document.getElementById('login-btn');
+  const dashAuthBtn = document.getElementById('dash-auth-btn');
+
+  if (fbUser || (s && (s.name || u[s.email]))) {
+    const fullName = fbUser?.displayName || s.name || u[s.email].name;
+    chip.style.display = 'flex';
+    loginBtn.style.display = 'none';
+    document.getElementById('user-name').textContent = fullName.split(' ')[0];
+    document.getElementById('user-avatar').textContent = fullName[0].toUpperCase();
+    if (dashAuthBtn) {
+      dashAuthBtn.textContent = LANG === 'en' ? 'Sign Out' : 'تسجيل الخروج';
+      dashAuthBtn.onclick = logoutUser;
+    }
+  } else {
+    chip.style.display = 'none';
+    loginBtn.style.display = 'inline-flex';
+    if (dashAuthBtn) {
+      dashAuthBtn.textContent = LANG === 'en' ? 'Sign in with Google' : 'دخول بحساب جوجل';
+      dashAuthBtn.onclick = openAuth;
+    }
+  }
+}
+
+function scrollToDash() {
+  document.getElementById('dashboard-sec')?.scrollIntoView({ behavior: 'smooth' });
+}
+
+/* Language Switcher */
+function applyLang(lang) {
+  LANG = lang;
+  localStorage.setItem('eelu_lang', LANG);
+  const root = document.getElementById('html-root');
+  root.lang = LANG;
+  root.dir = LANG === 'ar' ? 'rtl' : 'ltr';
+  document.getElementById('lang-label').textContent = LANG === 'en' ? 'العربية' : 'English';
+  document.querySelectorAll('[data-en]').forEach(el => {
+    el.innerHTML = el.getAttribute(LANG === 'en' ? 'data-en' : 'data-ar');
+  });
+  const pillTxt = document.getElementById('cloud-status-txt');
+  if (pillTxt) {
+    pillTxt.textContent = isCloudLive ? (LANG === 'en' ? 'Cloud Live' : 'سحابة متصلة') : (LANG === 'en' ? 'Local Mode' : 'وضع محلي');
+  }
+}
+
+function toggleLang() {
+  applyLang(LANG === 'en' ? 'ar' : 'en');
+  renderHero();
+  renderCourses();
+  renderDashboard();
+  renderCommunity();
+  updateAuthUI();
+}
+
+/* PWA Support */
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  const btn = document.getElementById('pwa-install-btn');
+  if (btn) btn.style.display = 'inline-flex';
+});
+async function installPWA() {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  await deferredPrompt.userChoice;
+  deferredPrompt = null;
+  document.getElementById('pwa-install-btn').style.display = 'none';
+}
+
+/* Expose Handlers to Window for Inline Events */
+Object.assign(window, {
+  closeModal, toggleTheme, toggleLang, togglePomo, resetPomo,
+  openCourse, switchCtab, toggleChap, toggleNoteBox, saveChapNote,
+  flipCard, stepFlashcard, markFlashcard, setQuizMode, submitQuiz, drillMistakes,
+  switchDashTab, updateGPAGrade, setCommFilter, toggleAdminPanel,
+  approveNote, rejectNote, toggleUpvote, rateNote,
+  openUpload, handleUpload, openDrivePreview,
+  openAuth, switchTab, handleGoogleSignIn, handleSignup, handleLogin, logoutUser,
+  openCloudSetup, saveFirebaseConfig, clearFirebaseConfig,
+  updateExamDate, renderCourses, scrollToDash, installPWA
+});
+
+/* Boot Sequence */
+initTheme();
+initStreak();
+initCountdown();
+applyLang(LANG);
+initFirebaseBackend();
+renderHero();
+renderCourses();
+updateAuthUI();
+renderDashboard();
+renderCommunity();
+window.addEventListener('load', () => renderMath(document.body));
+</script>
+</body>
+</html>
